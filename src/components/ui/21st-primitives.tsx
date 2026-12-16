@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play, Sparkles } from "lucide-react";
 
 /**
- * Apple-style Clean Light Backdrop with subtle Cupertino White/Blue/Yellow/Green ambient glow
+ * Google Material You / Gemini-inspired Clean White Backdrop with Blue, Yellow & Green tonal glow
  */
 export function AuroraGridBackground({
   children,
@@ -16,11 +16,12 @@ export function AuroraGridBackground({
 }) {
   return (
     <div className={`relative overflow-hidden bg-white ${className}`}>
+      <div className="pointer-events-none absolute inset-0 bg-google-dots opacity-70" />
       <motion.div
         aria-hidden
-        animate={{ opacity: [0.45, 0.7, 0.45], scale: [1, 1.06, 1] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[420px] w-[780px] rounded-full bg-gradient-to-r from-[#0071E3]/10 via-[#FACC15]/15 to-[#16A34A]/10 blur-3xl"
+        animate={{ opacity: [0.45, 0.75, 0.45], scale: [1, 1.05, 1] }}
+        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute -top-36 left-1/2 -translate-x-1/2 h-[420px] w-[820px] rounded-full bg-gradient-to-r from-[#1A73E8]/12 via-[#FBBC04]/18 to-[#1E8E3E]/12 blur-3xl"
       />
       <div className="relative z-10">{children}</div>
     </div>
@@ -28,7 +29,7 @@ export function AuroraGridBackground({
 }
 
 /**
- * Apple-inspired Pill CTA Button with subtle specular shimmer
+ * Google Material 3 Expressive Pill CTA with specular shimmer
  */
 export function ShimmerButton({
   children,
@@ -46,9 +47,9 @@ export function ShimmerButton({
   disabled?: boolean;
 }) {
   const variantStyles = {
-    blue: "bg-[#0071E3] hover:bg-[#0077ED] text-white shadow-sm",
-    green: "bg-[#16A34A] hover:bg-[#15803D] text-white shadow-sm",
-    yellow: "bg-[#FACC15] hover:bg-[#EAB308] text-[#1D1D1F] font-semibold shadow-sm",
+    blue: "bg-[#1A73E8] hover:bg-[#1765CC] text-white shadow-md shadow-[#1A73E8]/25",
+    green: "bg-[#1E8E3E] hover:bg-[#188038] text-white shadow-md shadow-[#1E8E3E]/25",
+    yellow: "bg-[#FBBC04] hover:bg-[#F9AB00] text-[#202124] font-semibold shadow-md shadow-[#FBBC04]/30",
   }[variant];
 
   return (
@@ -56,11 +57,11 @@ export function ShimmerButton({
       type={type}
       disabled={disabled}
       onClick={onClick}
-      whileHover={{ scale: disabled ? 1 : 1.015 }}
-      whileTap={{ scale: disabled ? 1 : 0.985 }}
-      className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-medium tracking-[-0.01em] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${variantStyles} ${className}`}
+      whileHover={{ scale: disabled ? 1 : 1.02, y: disabled ? 0 : -1 }}
+      whileTap={{ scale: disabled ? 1 : 0.98 }}
+      className={`group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-3 text-sm font-medium tracking-[0.01em] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${variantStyles} ${className}`}
     >
-      <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent animate-shimmer-sweep" />
+      <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent animate-shimmer-sweep" />
       <span className="relative z-10 inline-flex items-center gap-2">
         {children}
       </span>
@@ -69,12 +70,12 @@ export function ShimmerButton({
 }
 
 /**
- * Apple-style Smooth Rounded Surface Card (#F5F5F7 / White) with subtle cursor sheen
+ * Material Design 3 Elevated Surface Card with subtle interactive highlight
  */
 export function SpotlightCard({
   children,
   className = "",
-  spotlightColor = "rgba(0, 113, 227, 0.08)",
+  spotlightColor = "rgba(26, 115, 232, 0.08)",
 }: {
   children: React.ReactNode;
   className?: string;
@@ -98,13 +99,13 @@ export function SpotlightCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setPos((p) => ({ ...p, opacity: 0 }))}
-      className={`relative overflow-hidden rounded-[28px] border border-black/[0.06] bg-[#F5F5F7] transition-all duration-300 hover:shadow-xl ${className}`}
+      className={`relative overflow-hidden rounded-3xl border border-[#DADCE0] bg-white shadow-xs transition-all duration-300 hover:shadow-xl hover:border-[#1A73E8]/35 ${className}`}
     >
       <div
         className="pointer-events-none absolute -inset-px transition-opacity duration-300"
         style={{
           opacity: pos.opacity,
-          background: `radial-gradient(460px circle at ${pos.x}px ${pos.y}px, ${spotlightColor}, transparent 48%)`,
+          background: `radial-gradient(440px circle at ${pos.x}px ${pos.y}px, ${spotlightColor}, transparent 48%)`,
         }}
       />
       <div className="relative z-10 h-full">{children}</div>
@@ -113,7 +114,7 @@ export function SpotlightCard({
 }
 
 /**
- * Apple-style Smooth Ease Reveal
+ * Material Motion Scroll Reveal
  */
 export function MotionReveal({
   children,
@@ -125,14 +126,14 @@ export function MotionReveal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-50px" });
+  const inView = useInView(ref, { once: true, margin: "-40px" });
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-      transition={{ duration: 0.65, delay, ease: [0.25, 0.1, 0.25, 1] }}
+      initial={{ opacity: 0, y: 18 }}
+      animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+      transition={{ duration: 0.5, delay, ease: [0.2, 0, 0, 1] }}
       className={className}
     >
       {children}
@@ -141,7 +142,7 @@ export function MotionReveal({
 }
 
 /**
- * Clean Apple-styled Horizontal Skill Ribbon
+ * Google-style Horizontal Assistive Skill Chips Ribbon
  */
 export function InfiniteMarquee({
   items,
@@ -153,17 +154,17 @@ export function InfiniteMarquee({
     <div className="relative w-full overflow-hidden py-3">
       <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-20 bg-gradient-to-r from-white to-transparent" />
       <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-20 bg-gradient-to-l from-white to-transparent" />
-      <div className="flex w-max gap-3.5 animate-marquee">
+      <div className="flex w-max gap-3 animate-marquee">
         {doubled.map((item, idx) => (
           <div
             key={`${item.label}-${idx}`}
-            className="flex items-center gap-2 rounded-full border border-black/[0.08] bg-[#F5F5F7] px-4 py-1.5"
+            className="flex items-center gap-2 rounded-full border border-[#DADCE0] bg-[#F8F9FA] px-4 py-1.5"
           >
-            <span className={`h-2 w-2 rounded-full ${item.color}`} />
-            <span className="text-xs font-semibold tracking-[-0.01em] text-[#1D1D1F] whitespace-nowrap">
+            <span className={`h-2.5 w-2.5 rounded-full ${item.color}`} />
+            <span className="text-xs font-medium text-[#202124] whitespace-nowrap">
               {item.label}
             </span>
-            <span className="text-[11px] text-[#6E6E73] whitespace-nowrap">
+            <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-medium text-[#5F6368] border border-[#E8EAED] whitespace-nowrap">
               {item.badge}
             </span>
           </div>
@@ -184,7 +185,7 @@ export interface ShowcaseSlide {
 }
 
 /**
- * Apple TV+ / Apple Product Gallery Style Auto-Sliding Showcase
+ * Google Store / Material 3 Expressive Auto-Sliding Showcase
  */
 export function AutoSlidingShowcase({
   slides,
@@ -206,39 +207,49 @@ export function AutoSlidingShowcase({
 
   const current = slides[index];
 
-  const pillAccent = {
-    blue: "bg-[#0071E3] text-white",
-    yellow: "bg-[#FACC15] text-[#1D1D1F]",
-    green: "bg-[#16A34A] text-white",
+  const tonalSurface = {
+    blue: "bg-[#E8F0FE] border-[#D2E3FC]",
+    yellow: "bg-[#FEF7E0] border-[#FEEFC3]",
+    green: "bg-[#E6F4EA] border-[#CEEAD6]",
+  }[current.accentColor];
+
+  const tonalBadge = {
+    blue: "bg-[#1A73E8] text-white",
+    yellow: "bg-[#FBBC04] text-[#202124]",
+    green: "bg-[#1E8E3E] text-white",
   }[current.accentColor];
 
   return (
     <div className="space-y-4">
-      <div className="relative overflow-hidden rounded-[32px] bg-[#1D1D1F] text-white shadow-2xl">
+      <div
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        className={`relative overflow-hidden rounded-[32px] border transition-colors duration-500 ${tonalSurface} shadow-sm`}
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[380px]">
-          {/* Left Apple Copy */}
+          {/* Left Copy */}
           <div className="lg:col-span-5 p-7 sm:p-10 lg:p-12 space-y-5">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 12 }}
+                transition={{ duration: 0.35 }}
                 className="space-y-4"
               >
                 <span
-                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold tracking-wide ${pillAccent}`}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold ${tonalBadge}`}
                 >
-                  <Sparkles className="h-3 w-3" />
+                  <Sparkles className="h-3.5 w-3.5" />
                   {current.tag}
                 </span>
 
-                <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#F5F5F7] leading-tight">
+                <h3 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#202124] leading-tight">
                   {current.title}
                 </h3>
 
-                <p className="text-sm text-[#A1A1A6] leading-relaxed">
+                <p className="text-sm text-[#5F6368] leading-relaxed">
                   {current.description}
                 </p>
 
@@ -246,9 +257,9 @@ export function AutoSlidingShowcase({
                   {current.highlights.map((h) => (
                     <span
                       key={h}
-                      className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-[#F5F5F7]"
+                      className="rounded-full bg-white border border-[#DADCE0] px-3 py-1 text-xs font-medium text-[#202124]"
                     >
-                      {h}
+                      ✓ {h}
                     </span>
                   ))}
                 </div>
@@ -257,38 +268,39 @@ export function AutoSlidingShowcase({
           </div>
 
           {/* Right Media Stage */}
-          <div className="lg:col-span-7 relative h-72 sm:h-96 lg:h-[420px] w-full overflow-hidden bg-black">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={current.image + current.id}
-                src={current.image}
-                alt={current.title}
-                initial={{ opacity: 0, scale: 1.04 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.55, ease: [0.25, 0.1, 0.25, 1] }}
-                className="h-full w-full object-cover"
-              />
-            </AnimatePresence>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#1D1D1F] via-transparent to-transparent lg:w-24" />
+          <div className="lg:col-span-7 p-4 sm:p-6 lg:p-8">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-[#DADCE0] bg-white shadow-md">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={current.image + current.id}
+                  src={current.image}
+                  alt={current.title}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.45 }}
+                  className="h-full w-full object-cover"
+                />
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Apple-style centered dot + play/pause bar */}
-      <div className="flex items-center justify-center gap-3">
+      {/* Material 3 Carousel Controls */}
+      <div className="flex items-center justify-center gap-2.5">
         <button
           type="button"
           aria-label="Previous slide"
           onClick={() =>
             setIndex((prev) => (prev - 1 + slides.length) % slides.length)
           }
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED] transition-colors cursor-pointer"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DADCE0] bg-white text-[#202124] hover:bg-[#F8F9FA] transition-colors cursor-pointer"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
 
-        <div className="flex items-center gap-2 rounded-full bg-[#F5F5F7] px-3.5 py-2">
+        <div className="flex items-center gap-2 rounded-full border border-[#DADCE0] bg-white px-4 py-2">
           {slides.map((s, i) => (
             <button
               key={s.id}
@@ -297,8 +309,8 @@ export function AutoSlidingShowcase({
               onClick={() => setIndex(i)}
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                 i === index
-                  ? "w-6 bg-[#1D1D1F]"
-                  : "w-2 bg-[#86868B]/50 hover:bg-[#86868B]"
+                  ? "w-7 bg-[#1A73E8]"
+                  : "w-2 bg-[#DADCE0] hover:bg-[#9AA0A6]"
               }`}
             />
           ))}
@@ -308,7 +320,7 @@ export function AutoSlidingShowcase({
           type="button"
           aria-label={paused ? "Play slideshow" : "Pause slideshow"}
           onClick={() => setPaused((p) => !p)}
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED] transition-colors cursor-pointer"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DADCE0] bg-white text-[#202124] hover:bg-[#F8F9FA] transition-colors cursor-pointer"
         >
           {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
         </button>
@@ -317,7 +329,7 @@ export function AutoSlidingShowcase({
           type="button"
           aria-label="Next slide"
           onClick={() => setIndex((prev) => (prev + 1) % slides.length)}
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E8E8ED] transition-colors cursor-pointer"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DADCE0] bg-white text-[#202124] hover:bg-[#F8F9FA] transition-colors cursor-pointer"
         >
           <ChevronRight className="h-4 w-4" />
         </button>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Bell,
+  BookOpen,
   CheckCircle2,
   ChevronRight,
   LockOpen,
@@ -43,137 +44,144 @@ export function CourseCard({ course }: { course: CourseItem }) {
 
   return (
     <SpotlightCard
-      className="flex flex-col h-full bg-white border border-black/[0.08]"
+      className="flex flex-col h-full bg-white"
       spotlightColor={
-        isComingSoon ? "rgba(250, 204, 21, 0.14)" : "rgba(0, 113, 227, 0.09)"
+        isComingSoon ? "rgba(251, 188, 4, 0.14)" : "rgba(26, 115, 232, 0.1)"
       }
     >
       <div className="flex flex-col h-full">
-        {/* Clean Apple-style Top Copy */}
-        <div className="p-7 sm:p-8 pb-4 space-y-3">
-          <div className="flex items-center justify-between gap-2">
+        {/* Media Thumbnail */}
+        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8F9FA] border-b border-[#E8EAED]">
+          <motion.img
+            whileHover={{ scale: 1.03 }}
+            transition={{ duration: 0.4 }}
+            src={course.image}
+            alt={course.title}
+            className="h-full w-full object-cover"
+          />
+          <div className="absolute top-3.5 left-3.5">
             <span
-              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold shadow-xs ${
                 isComingSoon
-                  ? "bg-[#FACC15] text-[#1D1D1F]"
-                  : "bg-[#0071E3]/10 text-[#0071E3]"
+                  ? "bg-[#FBBC04] text-[#202124]"
+                  : "bg-[#1A73E8] text-white"
               }`}
             >
-              <Sparkles className="h-3 w-3" />
-              {isComingSoon ? "Coming Soon" : "New • Chapter-Wise"}
+              <Sparkles className="h-3.5 w-3.5" />
+              {course.badge}
             </span>
+          </div>
 
-            {!isComingSoon && (
-              <div className="text-right">
-                <span className="text-lg font-semibold text-[#1D1D1F]">
-                  ₹{course.priceInr}
-                </span>{" "}
-                <span className="text-xs line-through text-[#86868B]">
-                  ₹{course.originalPriceInr}
+          {!isComingSoon && (
+            <div className="absolute bottom-3.5 right-3.5 rounded-full bg-white/95 backdrop-blur-sm px-4 py-1.5 shadow-md border border-[#DADCE0] flex items-baseline gap-1.5">
+              <span className="text-lg font-semibold text-[#1E8E3E]">
+                ₹{course.priceInr}
+              </span>
+              <span className="text-xs line-through text-[#5F6368]">
+                ₹{course.originalPriceInr}
+              </span>
+            </div>
+          )}
+        </div>
+
+        {/* Body */}
+        <div className="flex flex-1 flex-col justify-between p-6 sm:p-7 space-y-5">
+          <div className="space-y-3">
+            <div className="flex items-center justify-between text-xs font-medium text-[#5F6368]">
+              <span className="inline-flex items-center gap-1.5 text-[#1A73E8]">
+                <BookOpen className="h-3.5 w-3.5" />
+                {course.durationLabel}
+              </span>
+              <span>Recorded HD</span>
+            </div>
+
+            <h3 className="text-2xl font-semibold tracking-[-0.02em] text-[#202124]">
+              {course.title}
+            </h3>
+
+            <p className="text-sm text-[#5F6368] leading-relaxed">
+              {course.description}
+            </p>
+
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {course.modulesCovered.map((mod) => (
+                <span
+                  key={mod}
+                  className="rounded-full border border-[#DADCE0] bg-[#F8F9FA] px-3 py-1 text-xs font-medium text-[#202124]"
+                >
+                  {mod}
                 </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Actions */}
+          <div className="pt-4 border-t border-[#E8EAED]">
+            {isComingSoon ? (
+              waitlistDone ? (
+                <div className="flex items-center justify-center gap-2 rounded-full bg-[#E6F4EA] border border-[#CEEAD6] py-3 text-sm font-medium text-[#1E8E3E]">
+                  <CheckCircle2 className="h-4 w-4" />
+                  Waitlist Confirmed
+                </div>
+              ) : waitlistOpen ? (
+                <form onSubmit={handleWaitlist} className="flex gap-2">
+                  <input
+                    type="email"
+                    required
+                    value={waitlistEmail}
+                    onChange={(e) => setWaitlistEmail(e.target.value)}
+                    placeholder="Enter your email"
+                    className="flex-1 rounded-full border border-[#DADCE0] bg-[#F8F9FA] px-4 py-2.5 text-sm focus:border-[#1A73E8] focus:bg-white focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-full bg-[#FBBC04] hover:bg-[#F9AB00] px-5 py-2.5 text-sm font-semibold text-[#202124] cursor-pointer"
+                  >
+                    Notify
+                  </button>
+                </form>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setWaitlistOpen(true)}
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#FEEFC3] bg-[#FEF7E0] hover:bg-[#FEEFC3]/80 py-3 text-sm font-medium text-[#202124] transition-colors cursor-pointer"
+                >
+                  <Bell className="h-4 w-4 text-[#B06000]" />
+                  Coming Soon — Notify Me
+                </button>
+              )
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <Link
+                  href={`/courses/${course.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#DADCE0] bg-white hover:bg-[#F8F9FA] px-4 py-2.5 text-sm font-medium text-[#1A73E8] transition-colors"
+                >
+                  <PlayCircle className="h-4 w-4" />
+                  {enrolled ? "Open Classroom" : "Free Intro Video"}
+                  <ChevronRight className="h-4 w-4" />
+                </Link>
+
+                {enrolled ? (
+                  <Link
+                    href={`/courses/${course.slug}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#1E8E3E] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#188038]"
+                  >
+                    <CheckCircle2 className="h-4 w-4" />
+                    Unlocked ✓
+                  </Link>
+                ) : (
+                  <ShimmerButton
+                    variant="green"
+                    onClick={() => void startEnrollmentCheckout(course.id)}
+                    className="py-2.5 px-5"
+                  >
+                    <LockOpen className="h-4 w-4" />
+                    Unlock @ ₹{course.priceInr}
+                  </ShimmerButton>
+                )}
               </div>
             )}
           </div>
-
-          <h3 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#1D1D1F]">
-            {course.title}
-          </h3>
-
-          <p className="text-sm text-[#6E6E73] leading-relaxed">
-            {course.description}
-          </p>
-
-          <div className="flex flex-wrap gap-1.5 pt-1">
-            {course.modulesCovered.map((mod) => (
-              <span
-                key={mod}
-                className="rounded-full bg-[#F5F5F7] px-3 py-1 text-xs font-medium text-[#1D1D1F]"
-              >
-                {mod}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Product Artwork Stage */}
-        <div className="px-7 sm:px-8">
-          <div className="overflow-hidden rounded-[20px] bg-[#F5F5F7] border border-black/[0.05]">
-            <motion.img
-              whileHover={{ scale: 1.03 }}
-              transition={{ duration: 0.45 }}
-              src={course.image}
-              alt={course.title}
-              className="w-full aspect-[16/10] object-cover"
-            />
-          </div>
-        </div>
-
-        {/* Apple-style Bottom Action Bar */}
-        <div className="p-7 sm:p-8 pt-5 mt-auto">
-          {isComingSoon ? (
-            waitlistDone ? (
-              <div className="flex items-center justify-center gap-2 rounded-full bg-[#16A34A]/10 py-3 text-sm font-medium text-[#16A34A]">
-                <CheckCircle2 className="h-4 w-4" />
-                Waitlist Confirmed
-              </div>
-            ) : waitlistOpen ? (
-              <form onSubmit={handleWaitlist} className="flex gap-2">
-                <input
-                  type="email"
-                  required
-                  value={waitlistEmail}
-                  onChange={(e) => setWaitlistEmail(e.target.value)}
-                  placeholder="Enter your email"
-                  className="flex-1 rounded-full border border-black/[0.15] bg-[#F5F5F7] px-4 py-2.5 text-sm focus:border-[#0071E3] focus:bg-white focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="rounded-full bg-[#1D1D1F] px-5 py-2.5 text-sm font-medium text-white hover:bg-black cursor-pointer"
-                >
-                  Notify
-                </button>
-              </form>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setWaitlistOpen(true)}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] py-3 text-sm font-medium text-[#1D1D1F] transition-colors cursor-pointer"
-              >
-                <Bell className="h-4 w-4 text-[#EAB308]" />
-                Notify me when available
-              </button>
-            )
-          ) : (
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <Link
-                href={`/courses/${course.slug}`}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0071E3] hover:underline"
-              >
-                <PlayCircle className="h-4 w-4" />
-                {enrolled ? "Open Classroom" : "Watch Free Intro"}
-                <ChevronRight className="h-4 w-4" />
-              </Link>
-
-              {enrolled ? (
-                <Link
-                  href={`/courses/${course.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#15803D]"
-                >
-                  <CheckCircle2 className="h-4 w-4" />
-                  Unlocked
-                </Link>
-              ) : (
-                <ShimmerButton
-                  variant="blue"
-                  onClick={() => void startEnrollmentCheckout(course.id)}
-                  className="py-2.5 px-5"
-                >
-                  <LockOpen className="h-3.5 w-3.5" />
-                  Buy ₹{course.priceInr}
-                </ShimmerButton>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </SpotlightCard>

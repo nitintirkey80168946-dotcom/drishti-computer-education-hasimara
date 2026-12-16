@@ -107,37 +107,37 @@ export function AuthModal() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-md p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#202124]/50 backdrop-blur-sm p-4"
         >
           <motion.div
             initial={{ scale: 0.96, opacity: 0, y: 12 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 12 }}
-            transition={{ duration: 0.25 }}
-            className="relative w-full max-w-md overflow-hidden rounded-[28px] border border-black/[0.08] bg-white shadow-2xl"
+            className="relative w-full max-w-md overflow-hidden rounded-[28px] border border-[#DADCE0] bg-white shadow-2xl"
           >
+            <div className="h-[3px] w-full google-bar-gradient" />
             <button
               type="button"
               aria-label="Close modal"
               onClick={closeAuthModal}
-              className="absolute right-4 top-4 rounded-full bg-[#F5F5F7] p-2 text-[#6E6E73] hover:text-[#1D1D1F] cursor-pointer"
+              className="absolute right-4 top-4 rounded-full bg-[#F8F9FA] p-2 text-[#5F6368] hover:text-[#202124] cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
 
             <div className="p-7 sm:p-8 space-y-6">
-              {/* Header */}
               <div className="text-center space-y-2">
-                <div className="mx-auto inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] px-3 py-1 text-[11px] font-semibold text-[#1D1D1F]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#0071E3]" />
-                  Google Flow • <span className="text-[#0071E3] font-bold">{previewHandle}</span>
+                <div className="mx-auto inline-flex items-center gap-1.5 rounded-full bg-[#E8F0FE] px-3.5 py-1 text-xs font-semibold text-[#1A73E8]">
+                  <Sparkles className="h-3.5 w-3.5 text-[#FBBC04]" />
+                  Google Flow • {previewHandle}
                 </div>
-                <h3 className="text-2xl font-semibold tracking-[-0.025em] text-[#1D1D1F]">
+                <h3 className="text-2xl font-semibold text-[#202124]">
                   Sign in with Google
                 </h3>
-                <p className="text-xs text-[#6E6E73]">
+                <p className="text-xs text-[#5F6368]">
                   Enter your User Name &amp; Google Account to activate your{" "}
-                  <strong>@me</strong> student profile and enroll for ₹499.
+                  <strong className="text-[#202124]">@me</strong> student profile and enroll
+                  for ₹499.
                 </p>
               </div>
 
@@ -145,46 +145,46 @@ export function AuthModal() {
                 <div className="space-y-3">
                   <div id="google-btn-slot" className="flex justify-center" />
                   <div className="relative flex items-center py-1">
-                    <div className="grow border-t border-black/[0.08]" />
-                    <span className="mx-3 text-[11px] font-medium text-[#86868B]">
+                    <div className="grow border-t border-[#E8EAED]" />
+                    <span className="mx-3 text-[11px] font-medium text-[#5F6368]">
                       OR
                     </span>
-                    <div className="grow border-t border-black/[0.08]" />
+                    <div className="grow border-t border-[#E8EAED]" />
                   </div>
                 </div>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">
+                  <label className="block text-xs font-medium text-[#202124] mb-1.5">
                     User Name (creates your @me profile)
                   </label>
                   <div className="relative">
-                    <User className="absolute left-3.5 top-3.5 h-4 w-4 text-[#86868B]" />
+                    <User className="absolute left-3.5 top-3.5 h-4 w-4 text-[#5F6368]" />
                     <input
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Rahul Sharma"
-                      className="w-full rounded-2xl border border-black/[0.12] bg-[#F5F5F7] py-3 pl-10 pr-4 text-sm text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-[#DADCE0] bg-[#F8F9FA] py-3 pl-10 pr-4 text-sm text-[#202124] focus:border-[#1A73E8] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#1D1D1F] mb-1.5">
+                  <label className="block text-xs font-medium text-[#202124] mb-1.5">
                     Google Account Email
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-[#86868B]" />
+                    <Mail className="absolute left-3.5 top-3.5 h-4 w-4 text-[#5F6368]" />
                     <input
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="yourname@gmail.com"
-                      className="w-full rounded-2xl border border-black/[0.12] bg-[#F5F5F7] py-3 pl-10 pr-4 text-sm text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none"
+                      className="w-full rounded-xl border border-[#DADCE0] bg-[#F8F9FA] py-3 pl-10 pr-4 text-sm text-[#202124] focus:border-[#1A73E8] focus:bg-white focus:outline-none"
                     />
                   </div>
                 </div>
@@ -198,7 +198,7 @@ export function AuthModal() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex w-full items-center justify-center gap-2.5 rounded-full bg-[#1D1D1F] hover:bg-black py-3.5 text-sm font-medium text-white shadow-sm transition-colors cursor-pointer disabled:opacity-60"
+                  className="flex w-full items-center justify-center gap-2.5 rounded-full bg-[#1A73E8] hover:bg-[#1765CC] py-3.5 text-sm font-medium text-white shadow-sm transition-colors cursor-pointer disabled:opacity-60"
                 >
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white">
                     <svg className="h-3.5 w-3.5" viewBox="0 0 24 24">
@@ -226,11 +226,10 @@ export function AuthModal() {
                 </button>
               </form>
 
-              <div className="flex items-center gap-2 rounded-2xl bg-[#F5F5F7] px-4 py-3 text-xs text-[#6E6E73]">
-                <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0" />
+              <div className="flex items-center gap-2 rounded-2xl bg-[#E6F4EA] border border-[#CEEAD6] px-4 py-3 text-xs text-[#1E8E3E]">
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>
-                  Watch Chapter 1 Intro free. Unlock all 7 chapters &amp; 15-MCQ
-                  certification for ₹499.
+                  Chapter 1 Intro is free. Unlock all 7 chapters &amp; certificate for ₹499.
                 </span>
               </div>
             </div>

@@ -95,18 +95,16 @@ export function CourseVideoPlayer({
 
   if (locked) {
     return (
-      <div className="relative flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-[24px] bg-[#1D1D1F] p-6 text-center text-white shadow-2xl">
+      <div className="relative flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-3xl bg-[#202124] p-6 text-center text-white shadow-xl">
         <div className="relative z-10 max-w-md space-y-4">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-[#FACC15]">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-[#FBBC04]">
             <Lock className="h-6 w-6" />
           </div>
-          <span className="inline-block rounded-full bg-[#FACC15] px-3 py-0.5 text-[11px] font-bold text-[#1D1D1F]">
+          <span className="inline-block rounded-full bg-[#FBBC04] px-3 py-0.5 text-[11px] font-semibold text-[#202124]">
             Chapter {chapter.number} Locked
           </span>
-          <h3 className="text-xl sm:text-2xl font-semibold tracking-tight">
-            {chapter.title}
-          </h3>
-          <p className="text-xs sm:text-sm text-[#A1A1A6]">
+          <h3 className="text-xl sm:text-2xl font-semibold">{chapter.title}</h3>
+          <p className="text-xs sm:text-sm text-[#BDC1C6]">
             Only Chapter 1 (Introduction) is free. Sign in with Google (@me) and unlock
             all 7 chapters for a one-time fee of <strong className="text-white">₹499</strong>.
           </p>
@@ -121,7 +119,7 @@ export function CourseVideoPlayer({
 
   if (chapter.videoUrl) {
     return (
-      <div className="overflow-hidden rounded-[24px] bg-black shadow-2xl">
+      <div className="overflow-hidden rounded-3xl bg-black shadow-xl">
         <video
           src={chapter.videoUrl}
           controls
@@ -137,23 +135,23 @@ export function CourseVideoPlayer({
   const progressPct = Math.min(100, Math.round((elapsed / total) * 100));
 
   return (
-    <div className="overflow-hidden rounded-[24px] bg-[#1D1D1F] shadow-2xl border border-black/10">
-      <div className="relative aspect-video w-full bg-gradient-to-br from-black via-[#1D1D1F] to-[#0A192F] p-6 sm:p-10 flex flex-col justify-between text-white">
+    <div className="overflow-hidden rounded-3xl bg-[#202124] shadow-xl border border-[#DADCE0]">
+      <div className="relative aspect-video w-full bg-gradient-to-br from-[#202124] via-[#17253D] to-[#132A1E] p-6 sm:p-10 flex flex-col justify-between text-white">
         <div className="flex items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-[#0071E3] px-3 py-1 font-semibold">
+            <span className="rounded-full bg-[#1A73E8] px-3 py-1 font-semibold">
               Chapter {chapter.number}
             </span>
-            <span className="rounded-full bg-white/10 px-3 py-1 text-[#E5E5EA]">
+            <span className="rounded-full bg-white/10 px-3 py-1 text-[#E8EAED]">
               {chapter.moduleTag}
             </span>
             {chapter.isFree && (
-              <span className="rounded-full bg-[#16A34A] px-3 py-1 font-semibold text-white">
+              <span className="rounded-full bg-[#1E8E3E] px-3 py-1 font-semibold text-white">
                 FREE INTRO
               </span>
             )}
           </div>
-          <span className="hidden sm:inline text-[#A1A1A6]">
+          <span className="hidden sm:inline text-[#BDC1C6]">
             Nitin Sir • Drishti Hasimara
           </span>
         </div>
@@ -166,19 +164,19 @@ export function CourseVideoPlayer({
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.35 }}
+                transition={{ duration: 0.3 }}
                 className="max-w-2xl space-y-3"
               >
-                <h3 className="text-xl sm:text-3xl font-semibold tracking-tight text-[#F5F5F7] leading-tight">
+                <h3 className="text-xl sm:text-3xl font-semibold text-white leading-tight">
                   {currentSlide.heading}
                 </h3>
                 <ul className="space-y-2">
                   {currentSlide.points.map((pt) => (
                     <li
                       key={pt}
-                      className="flex items-start gap-2.5 text-xs sm:text-sm text-[#D1D1D6]"
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-[#E8EAED]"
                     >
-                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#FACC15] shrink-0" />
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#FBBC04] shrink-0" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -192,16 +190,16 @@ export function CourseVideoPlayer({
           <button
             type="button"
             onClick={() => setPlaying(true)}
-            className="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/15 transition-colors cursor-pointer"
+            className="absolute inset-0 flex items-center justify-center bg-[#202124]/30 hover:bg-[#202124]/15 transition-colors cursor-pointer"
           >
-            <span className="flex items-center gap-2.5 rounded-full bg-white/95 backdrop-blur-md px-6 py-3 text-sm font-semibold text-[#1D1D1F] shadow-2xl hover:scale-105 transition-transform">
-              <Play className="h-4 w-4 fill-[#0071E3] text-[#0071E3]" />
+            <span className="flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#202124] shadow-2xl hover:scale-105 transition-transform">
+              <Play className="h-4 w-4 fill-[#1A73E8] text-[#1A73E8]" />
               Play Recorded Lesson
             </span>
           </button>
         )}
 
-        <div className="flex items-center justify-between text-[11px] text-[#86868B]">
+        <div className="flex items-center justify-between text-[11px] text-[#9AA0A6]">
           <span>
             Slide {slideIdx + 1} / {slideCount}
           </span>
@@ -209,8 +207,8 @@ export function CourseVideoPlayer({
         </div>
       </div>
 
-      {/* Apple-style Minimal Controls */}
-      <div className="bg-[#1D1D1F] px-5 py-3.5 text-white space-y-2.5 border-t border-white/10">
+      {/* Controls */}
+      <div className="bg-[#202124] px-5 py-3.5 text-white space-y-2.5 border-t border-white/10">
         <input
           type="range"
           min={0}
@@ -222,7 +220,7 @@ export function CourseVideoPlayer({
             setElapsed(Number(e.target.value));
           }}
           aria-label="Seek timeline"
-          className="w-full accent-[#0071E3] cursor-pointer h-1"
+          className="w-full accent-[#1A73E8] cursor-pointer h-1.5"
         />
 
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -230,7 +228,7 @@ export function CourseVideoPlayer({
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors cursor-pointer"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#202124] hover:bg-[#F8F9FA] transition-colors cursor-pointer"
               aria-label={playing ? "Pause" : "Play"}
             >
               {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -246,7 +244,7 @@ export function CourseVideoPlayer({
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
-            <span className="font-mono text-xs text-[#A1A1A6] ml-1">
+            <span className="font-mono text-xs text-[#BDC1C6] ml-1">
               {formatTime(elapsed)} / {formatTime(total)} ({progressPct}%)
             </span>
           </div>
@@ -257,8 +255,8 @@ export function CourseVideoPlayer({
               onClick={() => setVoiceOn((v) => !v)}
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium cursor-pointer ${
                 voiceOn
-                  ? "bg-[#16A34A] text-white"
-                  : "bg-white/10 text-[#D1D1D6] hover:bg-white/20"
+                  ? "bg-[#1E8E3E] text-white"
+                  : "bg-white/10 text-[#E8EAED] hover:bg-white/20"
               }`}
             >
               {voiceOn ? (
@@ -274,13 +272,13 @@ export function CourseVideoPlayer({
               onClick={() =>
                 setSpeed((s) => (s === 1 ? 1.25 : s === 1.25 ? 1.5 : 1))
               }
-              className="rounded-full bg-white/10 px-3 py-1 font-mono text-xs text-[#E5E5EA] hover:bg-white/20 cursor-pointer"
+              className="rounded-full bg-white/10 px-3 py-1 font-mono text-xs text-[#E8EAED] hover:bg-white/20 cursor-pointer"
             >
               {speed}x
             </button>
 
             {completed ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#16A34A]/20 px-3 py-1 text-xs font-medium text-[#4ADE80]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#1E8E3E]/25 px-3 py-1 text-xs font-medium text-[#81C995]">
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Completed
               </span>
@@ -288,7 +286,7 @@ export function CourseVideoPlayer({
               <button
                 type="button"
                 onClick={onMarkComplete}
-                className="inline-flex items-center gap-1 rounded-full bg-[#FACC15] px-3.5 py-1 text-xs font-semibold text-[#1D1D1F] hover:bg-[#EAB308] cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-full bg-[#FBBC04] px-3.5 py-1 text-xs font-semibold text-[#202124] hover:bg-[#F9AB00] cursor-pointer"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 Mark Complete

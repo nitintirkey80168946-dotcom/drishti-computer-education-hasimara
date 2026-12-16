@@ -2,8 +2,10 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
+import { BookOpen, Sparkles } from "lucide-react";
 import { COURSES, SHOWCASE_SLIDES } from "@/data/courses";
 import {
+  AuroraGridBackground,
   AutoSlidingShowcase,
   MotionReveal,
 } from "@/components/ui/21st-primitives";
@@ -18,53 +20,50 @@ export default function CoursesPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7]">
-      {/* Apple Store Header */}
-      <section className="bg-white border-b border-black/[0.06] py-14 sm:py-20 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl space-y-12">
+    <div className="min-h-screen bg-[#F8F9FA]">
+      <AuroraGridBackground className="border-b border-[#E8EAED] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="max-w-3xl space-y-3"
+            className="text-center max-w-3xl mx-auto space-y-3"
           >
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">
-              Drishti Store • Hasimara
-            </p>
-            <h1 className="text-4xl sm:text-6xl font-semibold tracking-[-0.03em] text-[#1D1D1F] leading-[1.08]">
-              Store.{" "}
-              <span className="text-[#6E6E73]">
-                The best way to learn AI &amp; Office skills.
-              </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F0FE] px-3.5 py-1 text-xs font-semibold text-[#1A73E8]">
+              <BookOpen className="h-3.5 w-3.5" />
+              Course Catalog • Drishti Computer Education Hasimara
+            </span>
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#202124]">
+              Choose Your Recorded Video Course
             </h1>
-            <p className="text-base sm:text-lg text-[#6E6E73]">
-              Taught by <strong className="text-[#1D1D1F]">Nitin Sir (Nitin Tirkey)</strong>.
+            <p className="text-sm sm:text-base text-[#5F6368]">
+              Taught by <strong className="text-[#202124]">Nitin Sir (Nitin Tirkey)</strong>.
               Watch the Introduction chapter free, sign in with Google (@me), and unlock
-              lifetime access for ₹499.
+              lifetime access via Razorpay for ₹499.
             </p>
           </motion.div>
 
           {/* Automated Sliding Pictures & Graphics */}
           <AutoSlidingShowcase slides={SHOWCASE_SLIDES} intervalMs={4000} />
         </div>
-      </section>
+      </AuroraGridBackground>
 
       {/* Course Product Cards */}
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#1D1D1F]">
-              All Courses
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#202124] flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-[#FBBC04]" />
+              Select a Course
             </h2>
-            <p className="text-sm text-[#6E6E73] mt-0.5">
-              One-time Razorpay fee • Chapter-wise recorded HD • Verified certificate
+            <p className="text-xs sm:text-sm text-[#5F6368] mt-0.5">
+              One-time Razorpay fee • Chapter-wise recorded HD • 15-MCQ Certificate included
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-1 rounded-full bg-white border border-black/[0.08] p-1 self-start">
+          <div className="inline-flex items-center gap-1 rounded-full border border-[#DADCE0] bg-white p-1 self-start">
             {[
-              { id: "all", label: "All" },
-              { id: "active", label: "Available" },
+              { id: "all", label: "All (2)" },
+              { id: "active", label: "Available Now" },
               { id: "coming_soon", label: "Coming Soon" },
             ].map((tab) => (
               <button
@@ -73,8 +72,8 @@ export default function CoursesPage() {
                 onClick={() => setFilter(tab.id as "all" | "active" | "coming_soon")}
                 className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all cursor-pointer ${
                   filter === tab.id
-                    ? "bg-[#1D1D1F] text-white"
-                    : "text-[#6E6E73] hover:text-[#1D1D1F]"
+                    ? "bg-[#1A73E8] text-white"
+                    : "text-[#5F6368] hover:text-[#202124]"
                 }`}
               >
                 {tab.label}
@@ -83,7 +82,7 @@ export default function CoursesPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {filteredCourses.map((course, idx) => (
             <MotionReveal key={course.id} delay={idx * 0.08}>
               <CourseCard course={course} />

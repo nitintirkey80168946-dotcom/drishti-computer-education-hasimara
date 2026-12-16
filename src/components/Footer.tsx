@@ -2,131 +2,115 @@
 
 import React from "react";
 import Link from "next/link";
-import { ExternalLink, MapPin, ShieldCheck } from "lucide-react";
+import { ExternalLink, GraduationCap, MapPin, ShieldCheck } from "lucide-react";
 import { BRAND_INFO } from "@/data/courses";
 
 export function Footer() {
   return (
-    <footer className="bg-[#F5F5F7] text-[#6E6E73] border-t border-black/[0.06] no-print">
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        {/* Apple-style Footnote Disclosures */}
-        <div className="border-b border-black/[0.08] pb-6 text-[12px] leading-relaxed space-y-2">
-          <p>
-            1. <strong>Free Introduction Preview:</strong> Chapter 1 of{" "}
-            <em>AI for Office Work</em> is available free of cost to all visitors. Chapters 2–7
-            unlock instantly upon a one-time payment of ₹499 via Razorpay after Google
-            Account &amp; User Name sign-in.
-          </p>
-          <p>
-            2. <strong>Certification &amp; Verification:</strong> Issued upon completing all
-            chapters, submitting student details (Full Name, Father&apos;s Name, Aadhar No,
-            WhatsApp No, Email), and passing the 15-question MCQ exam. Verified through{" "}
+    <footer className="bg-[#F8F9FA] text-[#5F6368] border-t border-[#DADCE0] no-print">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 pb-10 border-b border-[#DADCE0]">
+          <div className="md:col-span-5 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#E8F0FE] text-[#1A73E8]">
+                <GraduationCap className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-base font-semibold text-[#202124]">
+                  {BRAND_INFO.name}
+                </h3>
+                <p className="text-xs text-[#1E8E3E] font-medium">
+                  Verified Govt. &amp; Authorized Training Center
+                </p>
+              </div>
+            </div>
+
+            <p className="text-sm leading-relaxed max-w-md">
+              Practical chapter-wise recorded video courses designed by{" "}
+              <strong className="text-[#202124]">Nitin Tirkey (Nitin Sir)</strong>.
+              Start with Chapter 1 free, unlock full access for ₹499 via Razorpay, and
+              receive your verified certificate on WhatsApp &amp; Email.
+            </p>
+
             <a
               href={BRAND_INFO.officialSite}
               target="_blank"
               rel="noreferrer"
-              className="text-[#1D1D1F] underline"
+              className="inline-flex items-center gap-2 rounded-full border border-[#CEEAD6] bg-[#E6F4EA] px-4 py-1.5 text-xs font-medium text-[#1E8E3E] hover:bg-[#CEEAD6]/60 transition-colors"
             >
-              {BRAND_INFO.officialDomain}
+              <ShieldCheck className="h-4 w-4" />
+              Verified via {BRAND_INFO.officialDomain}
+              <ExternalLink className="h-3 w-3" />
             </a>
-            .
-          </p>
-        </div>
+          </div>
 
-        {/* Multi-column Directory */}
-        <div className="grid grid-cols-1 gap-8 py-8 sm:grid-cols-2 md:grid-cols-4 text-[12px]">
-          <div className="space-y-2.5">
-            <h4 className="font-semibold text-[#1D1D1F]">Courses</h4>
-            <ul className="space-y-2">
+          <div className="md:col-span-2 space-y-3 text-sm">
+            <h4 className="font-semibold text-[#202124]">Courses</h4>
+            <ul className="space-y-2.5">
               <li>
-                <Link href="/courses" className="hover:underline text-[#424245]">
-                  All Recorded Courses
+                <Link href="/courses" className="hover:text-[#1A73E8]">
+                  All Courses
                 </Link>
               </li>
               <li>
                 <Link
                   href="/courses/ai-for-office-work"
-                  className="hover:underline text-[#424245]"
+                  className="hover:text-[#1A73E8]"
                 >
-                  AI for Office Work (₹499)
+                  AI for Office Work
                 </Link>
               </li>
               <li>
-                <Link href="/courses" className="hover:underline text-[#424245]">
-                  AI for Business (Coming Soon)
+                <Link href="/courses" className="hover:text-[#1A73E8]">
+                  AI for Business
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div className="space-y-2.5">
-            <h4 className="font-semibold text-[#1D1D1F]">Student Portal</h4>
-            <ul className="space-y-2">
+          <div className="md:col-span-2 space-y-3 text-sm">
+            <h4 className="font-semibold text-[#202124]">Portal</h4>
+            <ul className="space-y-2.5">
               <li>
-                <Link href="/certificate" className="hover:underline text-[#424245]">
-                  15-MCQ Certification Exam
+                <Link href="/certificate" className="hover:text-[#1A73E8]">
+                  15-MCQ Exam
                 </Link>
               </li>
               <li>
-                <Link href="/admin" className="hover:underline text-[#424245]">
-                  Admin &amp; Google Sheets
+                <Link href="/admin" className="hover:text-[#1A73E8]">
+                  Google Sheets Admin
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/courses/ai-for-office-work"
-                  className="hover:underline text-[#424245]"
-                >
-                  Watch Free Intro Video
+                <Link href="/#instructor" className="hover:text-[#1A73E8]">
+                  About Nitin Sir
                 </Link>
-              </li>
-              <li>
-                <a
-                  href={BRAND_INFO.officialSite}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:underline text-[#0071E3]"
-                >
-                  {BRAND_INFO.officialDomain}
-                  <ExternalLink className="h-3 w-3" />
-                </a>
               </li>
             </ul>
           </div>
 
-          <div className="space-y-2.5">
-            <h4 className="font-semibold text-[#1D1D1F]">Lead Instructor</h4>
-            <ul className="space-y-2 text-[#424245]">
-              <li className="font-medium text-[#1D1D1F]">Nitin Tirkey (Nitin Sir)</li>
-              <li>4 Years Experience IT Educator</li>
-              <li>AI, Computer Apps &amp; UI/UX</li>
-              <li>Graphic &amp; Web Developer</li>
-            </ul>
-          </div>
-
-          <div className="space-y-2.5">
-            <h4 className="font-semibold text-[#1D1D1F]">Hasimara Campus</h4>
-            <p className="flex items-start gap-1.5 text-[#424245] leading-relaxed">
-              <MapPin className="h-3.5 w-3.5 text-[#0071E3] shrink-0 mt-0.5" />
+          <div className="md:col-span-3 space-y-3 text-sm">
+            <h4 className="font-semibold text-[#202124]">Hasimara Center</h4>
+            <p className="flex items-start gap-2 leading-relaxed">
+              <MapPin className="h-4 w-4 text-[#1A73E8] shrink-0 mt-0.5" />
               <span>
-                {BRAND_INFO.address}, {BRAND_INFO.city}
+                {BRAND_INFO.address}
+                <br />
+                {BRAND_INFO.city}
               </span>
             </p>
-            <p className="flex items-center gap-1.5 text-[#16A34A] font-medium">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-              Govt. Verified Institute
-            </p>
           </div>
         </div>
 
-        {/* Bottom Copyright */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-black/[0.08] pt-5 text-[12px]">
-          <p>Copyright © 2026 {BRAND_INFO.name}. All rights reserved.</p>
-          <div className="flex items-center gap-2 text-[#424245]">
-            <span className="h-2 w-2 rounded-full bg-[#0071E3]" />
-            <span className="h-2 w-2 rounded-full bg-[#FACC15]" />
-            <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
-            <span>Hasimara • India</span>
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+          <p>© 2026 {BRAND_INFO.name}. All rights reserved.</p>
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#1A73E8]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FBBC04]" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#1E8E3E]" />
+            <span className="font-medium text-[#202124] ml-1">
+              Designed in Google Material 3
+            </span>
           </div>
         </div>
       </div>

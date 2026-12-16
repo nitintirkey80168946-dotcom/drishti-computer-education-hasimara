@@ -4,15 +4,20 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
+  ArrowRight,
   Award,
   CheckCircle2,
-  ChevronRight,
+  ClipboardCheck,
   ExternalLink,
+  Layers,
+  LockOpen,
   MapPin,
   MessageCircle,
   PlayCircle,
   ShieldCheck,
   Sparkles,
+  Star,
+  UserCheck,
 } from "lucide-react";
 import { BRAND_INFO, COURSES, SHOWCASE_SLIDES } from "@/data/courses";
 import {
@@ -21,19 +26,20 @@ import {
   InfiniteMarquee,
   MotionReveal,
   ShimmerButton,
+  SpotlightCard,
 } from "@/components/ui/21st-primitives";
 import { CourseCard } from "@/components/CourseCard";
 import { GoogleFlowMeStudio } from "@/components/GoogleFlowMeStudio";
 import { useAuth } from "@/context/AuthContext";
 
 const MARQUEE_SKILLS = [
-  { label: "AI & Smart Tools", badge: "ChatGPT & Gemini", color: "bg-[#0071E3]" },
-  { label: "Word Docx", badge: "Docs & Mail Merge", color: "bg-[#0071E3]" },
-  { label: "Excel Sheets", badge: "Formulas & Pivot", color: "bg-[#16A34A]" },
-  { label: "PowerPoint Slides", badge: "Executive Decks", color: "bg-[#FACC15]" },
-  { label: "Mailing", badge: "Gmail & Outlook", color: "bg-[#0071E3]" },
-  { label: "Import & Export", badge: "CSV, PDF & Sync", color: "bg-[#16A34A]" },
-  { label: "Govt. Verified", badge: "drishticomputereducation.com", color: "bg-[#FACC15]" },
+  { label: "AI & Smart Tools", badge: "ChatGPT & Gemini", color: "bg-[#1A73E8]" },
+  { label: "Word Docx", badge: "Docs & Mail Merge", color: "bg-[#1A73E8]" },
+  { label: "Excel Sheets", badge: "Formulas & Pivot", color: "bg-[#1E8E3E]" },
+  { label: "PowerPoint Slides", badge: "Executive Decks", color: "bg-[#FBBC04]" },
+  { label: "Professional Mailing", badge: "Gmail & Outlook", color: "bg-[#1A73E8]" },
+  { label: "Import & Export Data", badge: "CSV, PDF & Sync", color: "bg-[#1E8E3E]" },
+  { label: "Govt. Verified", badge: "drishticomputereducation.com", color: "bg-[#FBBC04]" },
 ];
 
 export default function HomePage() {
@@ -42,342 +48,453 @@ export default function HomePage() {
   const enrolled = isEnrolledIn(officeCourse.id);
 
   return (
-    <div className="bg-white text-[#1D1D1F]">
-      {/* HERO 1: APPLE PRODUCT FLAGSHIP LIGHT SECTION */}
-      <AuroraGridBackground className="pt-14 pb-16 sm:pt-20 sm:pb-24">
-        <section className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
-            className="space-y-4"
-          >
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#F5F5F7] border border-black/[0.06] px-4 py-1.5 text-xs font-medium text-[#1D1D1F]">
-              <span className="h-2 w-2 rounded-full bg-[#16A34A]" />
-              <span>{BRAND_INFO.name}</span>
-              <span className="text-[#86868B]">•</span>
-              <span className="text-[#0071E3] font-semibold">Free Intro Video</span>
-            </div>
-
-            <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-semibold tracking-[-0.035em] text-[#1D1D1F] leading-[1.05]">
-              AI for Office Work.
-            </h1>
-
-            <p className="mx-auto max-w-2xl text-lg sm:text-2xl font-normal tracking-[-0.015em] text-[#6E6E73]">
-              Master AI Tools, Word Docx, Excel Sheets, PowerPoint, Mailing &amp; Data
-              Import/Export. Chapter-wise recorded videos.{" "}
-              <span className="text-[#1D1D1F] font-semibold">Just ₹499 one-time.</span>
-            </p>
-
-            {/* Twin Apple Pill CTAs */}
-            <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3">
-              {enrolled ? (
-                <Link href="/courses/ai-for-office-work">
-                  <ShimmerButton variant="green">
-                    Continue Classroom
-                    <ChevronRight className="h-4 w-4" />
-                  </ShimmerButton>
-                </Link>
-              ) : (
-                <ShimmerButton
-                  variant="blue"
-                  onClick={() => void startEnrollmentCheckout("ai-for-office-work")}
+    <div className="bg-white text-[#202124]">
+      {/* GOOGLE CAREER CERTIFICATES STYLE HERO */}
+      <AuroraGridBackground className="border-b border-[#E8EAED]">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            {/* Hero Left */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55 }}
+              className="lg:col-span-7 space-y-6"
+            >
+              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#CEEAD6] bg-[#E6F4EA] px-4 py-1.5 text-xs font-medium text-[#1E8E3E]">
+                <ShieldCheck className="h-4 w-4" />
+                <span>Verified Govt. &amp; Authorized Center</span>
+                <span className="text-[#A8DAB5]">•</span>
+                <a
+                  href={BRAND_INFO.officialSite}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline font-semibold text-[#1A73E8]"
                 >
-                  Enroll Now — ₹499
-                </ShimmerButton>
-              )}
+                  {BRAND_INFO.officialDomain}
+                </a>
+              </div>
 
-              <Link
-                href="/courses/ai-for-office-work"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#0071E3] px-6 py-3 text-sm font-medium text-[#0071E3] hover:bg-[#0071E3] hover:text-white transition-colors"
-              >
-                <PlayCircle className="h-4 w-4" />
-                Watch Free Intro
-              </Link>
-            </div>
-          </motion.div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-[#202124] leading-[1.08]">
+                Master{" "}
+                <span className="bg-gradient-to-r from-[#1A73E8] via-[#1E8E3E] to-[#1A73E8] bg-clip-text text-transparent">
+                  AI for Office Work
+                </span>{" "}
+                with Chapter-Wise Recorded Classes
+              </h1>
 
-          {/* Centered Apple Display Product Frame */}
-          <motion.div
-            initial={{ opacity: 0, y: 28, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
-            className="mt-12 mx-auto max-w-4xl"
-          >
-            <div className="relative overflow-hidden rounded-[32px] border border-black/[0.08] bg-[#F5F5F7] p-3 sm:p-5 shadow-2xl shadow-black/10">
-              <div className="relative overflow-hidden rounded-[22px] bg-white">
-                <img
-                  src="/images/ai-office-course.jpg"
-                  alt="AI for Office Work — Drishti Computer Education Hasimara"
-                  className="w-full aspect-[16/9] object-cover"
-                />
+              <p className="max-w-2xl text-base sm:text-lg text-[#5F6368] leading-relaxed">
+                Welcome to <strong className="text-[#202124]">{BRAND_INFO.name}</strong>{" "}
+                ({BRAND_INFO.address}). Watch the{" "}
+                <strong className="text-[#1E8E3E]">Introduction chapter completely FREE</strong>
+                , then unlock all 7 chapters covering{" "}
+                <strong className="text-[#202124]">
+                  AI Tools, Word Docx, Excel Sheets, PowerPoint, Mailing &amp; Import/Export of
+                  Data
+                </strong>{" "}
+                for a one-time fee of{" "}
+                <span className="inline-flex items-center rounded-full bg-[#FEF7E0] border border-[#FEEFC3] px-3 py-0.5 font-semibold text-[#202124]">
+                  ₹499
+                </span>
+                .
+              </p>
+
+              {/* Material 3 Action Pills */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                {enrolled ? (
+                  <Link href="/courses/ai-for-office-work">
+                    <ShimmerButton variant="green" className="w-full sm:w-auto">
+                      <PlayCircle className="h-5 w-5" />
+                      Continue Learning (Unlocked)
+                      <ArrowRight className="h-4 w-4" />
+                    </ShimmerButton>
+                  </Link>
+                ) : (
+                  <ShimmerButton
+                    variant="blue"
+                    onClick={() => void startEnrollmentCheckout("ai-for-office-work")}
+                    className="w-full sm:w-auto"
+                  >
+                    <LockOpen className="h-4 w-4" />
+                    Enroll Now — ₹499 One-Time
+                    <ArrowRight className="h-4 w-4" />
+                  </ShimmerButton>
+                )}
+
                 <Link
                   href="/courses/ai-for-office-work"
-                  className="group absolute inset-0 flex items-end justify-between bg-gradient-to-t from-black/55 via-transparent to-transparent p-5 sm:p-8"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#DADCE0] bg-white hover:bg-[#F8F9FA] px-6 py-3 text-sm font-medium text-[#1A73E8] transition-colors"
                 >
-                  <div className="text-left text-white">
-                    <span className="inline-block rounded-full bg-[#FACC15] px-3 py-0.5 text-[11px] font-bold text-[#1D1D1F]">
-                      Chapter 1 Free Preview
-                    </span>
-                    <p className="mt-1.5 text-base sm:text-xl font-semibold tracking-tight">
-                      Taught by Nitin Tirkey (Nitin Sir)
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#1D1D1F] shadow-lg group-hover:scale-105 transition-transform">
-                    <PlayCircle className="h-4 w-4 text-[#0071E3]" />
-                    Play Free Intro
-                  </span>
+                  <PlayCircle className="h-5 w-5" />
+                  Watch Free Intro Chapter
                 </Link>
               </div>
-            </div>
-          </motion.div>
+
+              {/* Material Tonal Quick Facts */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
+                {[
+                  {
+                    label: "One-Time Fee",
+                    value: "₹499",
+                    style: "bg-[#E8F0FE] border-[#D2E3FC] text-[#1A73E8]",
+                  },
+                  {
+                    label: "Free Preview",
+                    value: "Intro Video",
+                    style: "bg-[#E6F4EA] border-[#CEEAD6] text-[#1E8E3E]",
+                  },
+                  {
+                    label: "Final Exam",
+                    value: "15 MCQs",
+                    style: "bg-[#FEF7E0] border-[#FEEFC3] text-[#B06000]",
+                  },
+                  {
+                    label: "Certificate",
+                    value: "WhatsApp & Mail",
+                    style: "bg-[#F8F9FA] border-[#DADCE0] text-[#202124]",
+                  },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className={`rounded-2xl border px-3.5 py-2.5 ${stat.style}`}
+                  >
+                    <span className="block text-[11px] font-medium opacity-80">
+                      {stat.label}
+                    </span>
+                    <span className="block text-sm font-semibold">{stat.value}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Hero Right Google Showcase Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.65, delay: 0.1 }}
+              className="lg:col-span-5"
+            >
+              <div className="rounded-[28px] border border-[#DADCE0] bg-white p-3.5 shadow-xl shadow-[#1A73E8]/10">
+                <div className="relative overflow-hidden rounded-2xl bg-[#F8F9FA]">
+                  <img
+                    src="/images/ai-office-course.jpg"
+                    alt="AI for Office Work at Drishti Computer Education Hasimara"
+                    className="w-full aspect-[4/3] object-cover"
+                  />
+                  <Link
+                    href="/courses/ai-for-office-work"
+                    className="group absolute inset-0 flex items-center justify-center bg-[#202124]/15 hover:bg-[#202124]/30 transition-colors"
+                  >
+                    <span className="flex items-center gap-2.5 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#202124] shadow-lg group-hover:scale-105 transition-transform">
+                      <PlayCircle className="h-5 w-5 text-[#1A73E8]" />
+                      Play Free Intro Video
+                    </span>
+                  </Link>
+                </div>
+
+                <div className="mt-3 grid grid-cols-2 gap-2.5">
+                  <div className="rounded-2xl bg-[#E8F0FE] p-3.5">
+                    <span className="text-[11px] font-semibold text-[#1A73E8] uppercase">
+                      Instructor
+                    </span>
+                    <p className="text-sm font-semibold text-[#202124]">
+                      Nitin Tirkey (Nitin Sir)
+                    </p>
+                    <p className="text-[11px] text-[#5F6368]">4 Yrs IT Educator</p>
+                  </div>
+                  <div className="rounded-2xl bg-[#FEF7E0] p-3.5">
+                    <span className="text-[11px] font-semibold text-[#B06000] uppercase">
+                      Hasimara Center
+                    </span>
+                    <p className="text-sm font-semibold text-[#202124]">Old Hasimara</p>
+                    <p className="text-[11px] text-[#5F6368]">Near SBI Bank, 2nd Flr</p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </section>
       </AuroraGridBackground>
 
-      {/* SUBTLE SKILL RIBBON */}
-      <section className="border-y border-black/[0.06] bg-white py-2">
+      {/* SKILL RIBBON */}
+      <section className="border-b border-[#E8EAED] bg-white py-2">
         <InfiniteMarquee items={MARQUEE_SKILLS} />
       </section>
 
-      {/* HERO 2: APPLE PRO DARK — GOOGLE FLOW @me SHOWCASE */}
-      <section className="bg-black text-white py-20 sm:py-24 px-4 sm:px-6">
+      {/* GOOGLE FLOW @me STUDIO SECTION */}
+      <section className="bg-[#F0F4F9] border-b border-[#E8EAED] py-16 sm:py-20 px-4 sm:px-6">
         <MotionReveal>
-          <div className="mx-auto max-w-5xl text-center space-y-4 mb-12">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1 text-xs font-medium text-[#FACC15]">
-              <Sparkles className="h-3.5 w-3.5" />
-              Powered by @me Google Flow
+          <div className="mx-auto max-w-4xl text-center space-y-3 mb-10">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#DADCE0] px-3.5 py-1 text-xs font-semibold text-[#1A73E8]">
+              <Sparkles className="h-3.5 w-3.5 text-[#FBBC04]" />
+              Google Flow @me Integration
             </span>
-            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-[#F5F5F7]">
-              Work with AI. Personalized to @me.
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#202124]">
+              Personalized AI Office Workflows with <span className="text-[#1A73E8]">@me</span>
             </h2>
-            <p className="mx-auto max-w-2xl text-base sm:text-xl text-[#86868B]">
-              Sign in with your Google Account &amp; Name to activate your{" "}
-              <strong className="text-white">@me</strong> student profile and master
-              everyday office automation.
+            <p className="text-sm sm:text-base text-[#5F6368] max-w-2xl mx-auto">
+              Sign in with your Google Account &amp; User Name to create your{" "}
+              <strong className="text-[#202124]">@me</strong> profile and preview how AI
+              automates Word, Excel, PowerPoint, and Mailing.
             </p>
           </div>
-
           <GoogleFlowMeStudio />
         </MotionReveal>
       </section>
 
-      {/* APPLE 2-UP EDGE-TO-EDGE PROMO BENTO GRID */}
-      <section id="instructor" className="bg-white p-3 sm:p-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-          {/* TILE 1: NITIN SIR (LIGHT #F5F5F7) */}
-          <MotionReveal>
-            <div className="flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-[#F5F5F7] p-8 sm:p-12 text-center">
-              <div className="space-y-3">
-                <span className="inline-block rounded-full bg-[#FACC15] px-3 py-0.5 text-[11px] font-bold text-[#1D1D1F]">
-                  4 Years Of Experience IT Educator
-                </span>
-                <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#1D1D1F]">
-                  Nitin Tirkey (Nitin Sir)
-                </h3>
-                <p className="mx-auto max-w-md text-sm sm:text-base text-[#6E6E73]">
-                  Expertise in Artificial Intelligence, Computer Applications, Graphic
-                  Designer, Web Designer &amp; Developer, UI &amp; UX Developer.
-                </p>
-                <div className="flex flex-wrap justify-center gap-1.5 pt-2">
-                  {BRAND_INFO.instructor.expertise.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-full bg-white border border-black/[0.06] px-3 py-1 text-xs font-medium text-[#1D1D1F]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-8 mx-auto w-56 sm:w-64 overflow-hidden rounded-[24px] border-4 border-white shadow-xl">
-                <img
-                  src={BRAND_INFO.instructor.image}
-                  alt="Nitin Tirkey - Nitin Sir"
-                  className="w-full aspect-square object-cover"
-                />
-              </div>
-            </div>
-          </MotionReveal>
-
-          {/* TILE 2: AI FOR BUSINESS COMING SOON (PRO BLACK) */}
-          <MotionReveal delay={0.08}>
-            <div className="flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-black p-8 sm:p-12 text-center text-white">
-              <div className="space-y-3">
-                <span className="inline-block rounded-full bg-[#FACC15] px-3 py-0.5 text-[11px] font-bold text-[#1D1D1F]">
-                  Coming Soon
-                </span>
-                <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#F5F5F7]">
-                  AI for Business.
-                </h3>
-                <p className="mx-auto max-w-md text-sm sm:text-base text-[#86868B]">
-                  Automated customer chat, AI marketing creatives &amp; smart sales
-                  analytics for business owners.
-                </p>
-                <div className="pt-2">
-                  <Link
-                    href="/courses"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-[#2997FF] hover:underline"
-                  >
-                    Join Priority Waitlist
-                    <ChevronRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="mt-8 mx-auto w-full max-w-md overflow-hidden rounded-[22px] border border-white/10 bg-[#1D1D1F]">
-                <img
-                  src="/images/ai-business-course.svg"
-                  alt="AI for Business Coming Soon"
-                  className="w-full aspect-[16/10] object-cover"
-                />
-              </div>
-            </div>
-          </MotionReveal>
-
-          {/* TILE 3: VERIFIED CERTIFICATION + 15-MCQ */}
-          <MotionReveal delay={0.05}>
-            <div className="flex h-full flex-col justify-between rounded-[28px] bg-[#F5F5F7] p-8 sm:p-12 text-center">
-              <div className="space-y-3">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#16A34A]/15 text-[#16A34A]">
-                  <Award className="h-6 w-6" />
-                </div>
-                <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#1D1D1F]">
-                  Verified Certification.
-                </h3>
-                <p className="mx-auto max-w-md text-sm sm:text-base text-[#6E6E73]">
-                  Fill your Full Name, Father&apos;s Name, Aadhar No, WhatsApp &amp; Email,
-                  pass a short 15-MCQ exam, and receive your certificate via WhatsApp &amp;
-                  Email.
-                </p>
-                <div className="pt-2 flex flex-wrap justify-center gap-3">
-                  <Link
-                    href="/certificate"
-                    className="inline-flex items-center gap-1 text-sm font-medium text-[#0071E3] hover:underline"
-                  >
-                    Open Certification Portal
-                    <ChevronRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-
-              <div className="mt-8 grid grid-cols-3 gap-2.5 max-w-md mx-auto w-full">
-                {[
-                  { label: "15 MCQs", sub: "Quick Exam" },
-                  { label: "WhatsApp", sub: "Instant Copy" },
-                  { label: "Email", sub: "Digital PDF" },
-                ].map((box) => (
-                  <div
-                    key={box.label}
-                    className="rounded-2xl bg-white p-3.5 border border-black/[0.05]"
-                  >
-                    <p className="text-sm font-semibold text-[#1D1D1F]">{box.label}</p>
-                    <p className="text-[11px] text-[#6E6E73]">{box.sub}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </MotionReveal>
-
-          {/* TILE 4: GOVT VERIFIED & HASIMARA CAMPUS */}
-          <MotionReveal delay={0.1}>
-            <div className="flex h-full flex-col justify-between rounded-[28px] bg-gradient-to-br from-[#0071E3] via-[#005BB5] to-[#16A34A] p-8 sm:p-12 text-center text-white">
-              <div className="space-y-3">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-[#FACC15]">
-                  <ShieldCheck className="h-6 w-6" />
-                </div>
-                <h3 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em]">
-                  Old Hasimara Campus.
-                </h3>
-                <p className="mx-auto max-w-md text-sm sm:text-base text-white/85">
-                  Verified Govt. &amp; Authorized Center from{" "}
-                  <a
-                    href={BRAND_INFO.officialSite}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline font-semibold text-[#FACC15] inline-flex items-center gap-1"
-                  >
-                    {BRAND_INFO.officialDomain}
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </p>
-              </div>
-
-              <div className="mt-8 mx-auto max-w-md w-full rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 p-5 text-left space-y-2 text-sm">
-                <div className="flex items-start gap-2.5">
-                  <MapPin className="h-4 w-4 text-[#FACC15] shrink-0 mt-0.5" />
-                  <span>
-                    <strong>Drishti Computer Education Hasimara</strong>
-                    <br />
-                    {BRAND_INFO.address}
-                  </span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-white/90 pt-1">
-                  <MessageCircle className="h-4 w-4 text-[#FACC15] shrink-0" />
-                  <span>Online Recorded Access + Offline Guidance Available</span>
-                </div>
-              </div>
-            </div>
-          </MotionReveal>
-        </div>
-      </section>
-
-      {/* APPLE TV+ STYLE SLIDING SHOWCASE */}
-      <section className="bg-white py-16 sm:py-24 px-4 sm:px-6">
-        <div className="mx-auto max-w-6xl space-y-8">
-          <div className="text-center space-y-2">
-            <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1D1D1F]">
-              Inside the Classroom.
-            </h2>
-            <p className="text-base sm:text-lg text-[#6E6E73]">
-              Smooth chapter-wise lessons, Razorpay unlock, and instant certification.
-            </p>
-          </div>
-          <AutoSlidingShowcase slides={SHOWCASE_SLIDES} />
-        </div>
-      </section>
-
-      {/* APPLE STORE PRODUCT CARDS SECTION */}
-      <section className="bg-[#F5F5F7] py-16 sm:py-24 px-4 sm:px-6 border-t border-black/[0.06]">
-        <div className="mx-auto max-w-6xl space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* GOOGLE MATERIAL 3 AUTO-SLIDING SHOWCASE */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <MotionReveal>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
-              <h2 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1D1D1F]">
-                Courses.{" "}
-                <span className="text-[#6E6E73]">Pick the skill you want next.</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF7E0] border border-[#FEEFC3] px-3 py-1 text-xs font-semibold text-[#B06000]">
+                <Sparkles className="h-3.5 w-3.5" />
+                Course Highlights
+              </span>
+              <h2 className="mt-2 text-2xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#202124]">
+                Inside Drishti Computer Education Hasimara
               </h2>
             </div>
             <Link
               href="/courses"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[#0071E3] hover:underline shrink-0"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1A73E8] hover:underline"
             >
-              View all in Store
-              <ChevronRight className="h-4 w-4" />
+              Explore All Courses
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <AutoSlidingShowcase slides={SHOWCASE_SLIDES} />
+        </MotionReveal>
+      </section>
+
+      {/* COURSE PRODUCT CARDS */}
+      <section className="bg-[#F8F9FA] border-y border-[#E8EAED] py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <MotionReveal>
+            <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F0FE] px-3.5 py-1 text-xs font-semibold text-[#1A73E8]">
+                <Layers className="h-3.5 w-3.5" />
+                Recorded Video Courses
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#202124]">
+                Select Your Course
+              </h2>
+              <p className="text-sm sm:text-base text-[#5F6368]">
+                Watch Chapter 1 Introduction free, sign in with Google (@me), and unlock
+                lifetime access via Razorpay.
+              </p>
+            </div>
+          </MotionReveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {COURSES.map((course, idx) => (
               <MotionReveal key={course.id} delay={idx * 0.08}>
                 <CourseCard course={course} />
               </MotionReveal>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs text-[#6E6E73]">
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#16A34A]" />
-              Chapter 1 Introduction Free
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#0071E3]" />
-              One-Time ₹499 Razorpay Fee
-            </span>
-            <span className="flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#EAB308]" />
-              WhatsApp &amp; Email Certificate
-            </span>
+      {/* INSTRUCTOR SPOTLIGHT: NITIN SIR */}
+      <section id="instructor" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <MotionReveal>
+          <div className="overflow-hidden rounded-[32px] border border-[#DADCE0] bg-white shadow-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 p-6 sm:p-10 lg:p-12">
+              <div className="lg:col-span-5 flex justify-center">
+                <div className="relative w-full max-w-sm">
+                  <img
+                    src={BRAND_INFO.instructor.image}
+                    alt="Nitin Tirkey - Nitin Sir"
+                    className="rounded-3xl border border-[#DADCE0] shadow-lg w-full aspect-square object-cover"
+                  />
+                  <div className="mt-4 flex items-center justify-between rounded-2xl bg-[#F8F9FA] border border-[#DADCE0] px-4 py-3">
+                    <div>
+                      <span className="block text-sm font-semibold text-[#202124]">
+                        {BRAND_INFO.instructor.name}
+                      </span>
+                      <span className="block text-xs font-medium text-[#1A73E8]">
+                        {BRAND_INFO.instructor.popularName}
+                      </span>
+                    </div>
+                    <span className="rounded-full bg-[#FEF7E0] border border-[#FEEFC3] px-3 py-1 text-xs font-semibold text-[#B06000]">
+                      4 Years Exp.
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-5">
+                <div className="inline-flex items-center gap-2 rounded-full bg-[#E6F4EA] border border-[#CEEAD6] px-3.5 py-1 text-xs font-semibold text-[#1E8E3E]">
+                  <Star className="h-3.5 w-3.5 fill-[#FBBC04] text-[#FBBC04]" />
+                  Lead Instructor Profile
+                </div>
+
+                <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#202124]">
+                  {BRAND_INFO.instructor.name}{" "}
+                  <span className="text-[#1A73E8]">({BRAND_INFO.instructor.popularName})</span>
+                </h2>
+
+                <p className="text-sm font-semibold text-[#1E8E3E]">
+                  {BRAND_INFO.instructor.experience}
+                </p>
+
+                <p className="text-[#5F6368] text-base leading-relaxed">
+                  {BRAND_INFO.instructor.bio}
+                </p>
+
+                <div className="space-y-2.5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#5F6368]">
+                    Expertise
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {BRAND_INFO.instructor.expertise.map((skill) => (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#DADCE0] bg-[#F8F9FA] px-3.5 py-1.5 text-xs sm:text-sm font-medium text-[#202124]"
+                      >
+                        <CheckCircle2 className="h-4 w-4 text-[#1E8E3E]" />
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+        </MotionReveal>
+      </section>
+
+      {/* MATERIAL 3 TONAL BENTO: GOVT VERIFICATION, LOCATION & CERTIFICATION */}
+      <section className="bg-[#F8F9FA] border-t border-[#E8EAED] py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <MotionReveal delay={0.05}>
+              <SpotlightCard className="p-7 h-full bg-[#E8F0FE] border-[#D2E3FC]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1A73E8] mb-4 shadow-xs">
+                  <ShieldCheck className="h-6 w-6" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#202124]">
+                  Verified Govt. &amp; Authorized
+                </h3>
+                <p className="mt-2 text-sm text-[#5F6368] leading-relaxed">
+                  Backed by Drishti Computer Education with verified Govt. &amp; official
+                  recognition from{" "}
+                  <a
+                    href={BRAND_INFO.officialSite}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#1A73E8] underline"
+                  >
+                    drishticomputereducation.com
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  .
+                </p>
+              </SpotlightCard>
+            </MotionReveal>
+
+            <MotionReveal delay={0.1}>
+              <SpotlightCard
+                className="p-7 h-full bg-[#FEF7E0] border-[#FEEFC3]"
+                spotlightColor="rgba(251, 188, 4, 0.2)"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#B06000] mb-4 shadow-xs">
+                  <MapPin className="h-6 w-6" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#202124]">
+                  Old Hasimara Campus
+                </h3>
+                <p className="mt-2 text-sm text-[#5F6368] leading-relaxed">
+                  Visit our center at{" "}
+                  <strong className="text-[#202124]">{BRAND_INFO.address}</strong> for
+                  admissions, practical guidance, and local support.
+                </p>
+              </SpotlightCard>
+            </MotionReveal>
+
+            <MotionReveal delay={0.15}>
+              <SpotlightCard
+                className="p-7 h-full bg-[#E6F4EA] border-[#CEEAD6]"
+                spotlightColor="rgba(30, 142, 62, 0.16)"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#1E8E3E] mb-4 shadow-xs">
+                  <Award className="h-6 w-6" />
+                </div>
+                <h3 className="text-lg font-semibold text-[#202124]">
+                  15-MCQ Exam &amp; Delivery
+                </h3>
+                <p className="mt-2 text-sm text-[#5F6368] leading-relaxed">
+                  Fill student details, pass the 15-MCQ test, and receive your verified
+                  certificate on WhatsApp &amp; Email.
+                </p>
+              </SpotlightCard>
+            </MotionReveal>
+          </div>
+
+          {/* 4-Step Google Process Row */}
+          <MotionReveal>
+            <div className="rounded-3xl border border-[#DADCE0] bg-white p-6 sm:p-10">
+              <div className="text-center max-w-xl mx-auto mb-8">
+                <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#202124]">
+                  How Your Certification Works
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {[
+                  {
+                    step: "01",
+                    title: "Google Sign-In (@me)",
+                    desc: "Watch Chapter 1 free. Sign in with Google Account & User Name.",
+                    icon: UserCheck,
+                    color: "bg-[#E8F0FE] text-[#1A73E8]",
+                  },
+                  {
+                    step: "02",
+                    title: "₹499 Razorpay Unlock",
+                    desc: "Pay ₹499 once via Razorpay to unlock all 7 recorded chapters.",
+                    icon: LockOpen,
+                    color: "bg-[#FEF7E0] text-[#B06000]",
+                  },
+                  {
+                    step: "03",
+                    title: "Details + 15-MCQ",
+                    desc: "Submit Full Name, Father's Name, Aadhar, WhatsApp & Email + 15 MCQs.",
+                    icon: ClipboardCheck,
+                    color: "bg-[#E6F4EA] text-[#1E8E3E]",
+                  },
+                  {
+                    step: "04",
+                    title: "WhatsApp & Email",
+                    desc: "Receive your verified certificate via WhatsApp & Email.",
+                    icon: MessageCircle,
+                    color: "bg-[#E8F0FE] text-[#1A73E8]",
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.step}
+                      className="rounded-2xl border border-[#E8EAED] bg-[#F8F9FA] p-5 space-y-3"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span
+                          className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.color}`}
+                        >
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <span className="font-mono text-xl font-semibold text-[#DADCE0]">
+                          {item.step}
+                        </span>
+                      </div>
+                      <h3 className="text-sm font-semibold text-[#202124]">{item.title}</h3>
+                      <p className="text-xs text-[#5F6368] leading-relaxed">{item.desc}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </MotionReveal>
         </div>
       </section>
     </div>

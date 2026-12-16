@@ -45,21 +45,21 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
   if (course.status === "coming_soon") {
     return (
       <div className="mx-auto max-w-3xl px-4 py-24 text-center space-y-6">
-        <span className="inline-block rounded-full bg-[#FACC15] px-4 py-1 text-xs font-bold text-[#1D1D1F]">
+        <span className="inline-block rounded-full bg-[#FBBC04] px-4 py-1 text-xs font-semibold text-[#202124]">
           Coming Soon
         </span>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#1D1D1F]">
+        <h1 className="text-4xl sm:text-5xl font-semibold text-[#202124]">
           {course.title}
         </h1>
-        <p className="text-[#6E6E73] text-base sm:text-lg max-w-xl mx-auto">
+        <p className="text-[#5F6368] text-base sm:text-lg max-w-xl mx-auto">
           {course.description}
         </p>
         <Link
           href="/courses"
-          className="inline-flex items-center gap-2 rounded-full bg-[#0071E3] px-6 py-3 text-sm font-medium text-white"
+          className="inline-flex items-center gap-2 rounded-full bg-[#1A73E8] px-6 py-3 text-sm font-medium text-white"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Store
+          Back to Courses
         </Link>
       </div>
     );
@@ -76,36 +76,36 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
   const progressPct = Math.round((completedCount / course.chapters.length) * 100);
 
   return (
-    <div className="min-h-screen bg-[#F5F5F7]">
-      {/* Apple-style Classroom Header */}
-      <div className="border-b border-black/[0.06] bg-white">
-        <div className="mx-auto flex max-w-6xl flex-col sm:flex-row sm:items-center justify-between gap-4 px-4 py-5 sm:px-6">
+    <div className="min-h-screen bg-[#F8F9FA]">
+      {/* Classroom Header */}
+      <div className="border-b border-[#DADCE0] bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col sm:flex-row sm:items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8">
           <div className="space-y-1">
             <Link
               href="/courses"
-              className="inline-flex items-center gap-1 text-xs font-medium text-[#0071E3] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#1A73E8] hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Store
+              All Courses
             </Link>
-            <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#1D1D1F]">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#202124]">
               {course.title}
             </h1>
-            <p className="text-xs text-[#6E6E73]">
-              Taught by <strong className="text-[#1D1D1F]">{course.instructor}</strong> •{" "}
+            <p className="text-xs text-[#5F6368]">
+              Taught by <strong className="text-[#202124]">{course.instructor}</strong> •{" "}
               {BRAND_INFO.name}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {enrolled ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A]/10 border border-[#16A34A]/20 px-4 py-2 text-xs font-semibold text-[#16A34A]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E6F4EA] border border-[#CEEAD6] px-4 py-2 text-xs font-semibold text-[#1E8E3E]">
                 <CheckCircle2 className="h-4 w-4" />
-                Pro Access Unlocked (₹499)
+                Full Access Unlocked (₹499)
               </span>
             ) : (
               <ShimmerButton
-                variant="blue"
+                variant="green"
                 onClick={() => void startEnrollmentCheckout(course.id)}
                 className="py-2.5 px-5"
               >
@@ -118,7 +118,7 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
       </div>
 
       {/* Main Classroom Grid */}
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
           {/* Left: Video Stage & Lesson Notes */}
           <div className="lg:col-span-8 space-y-6">
@@ -131,36 +131,35 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
               onMarkComplete={() => void markChapterDone(course.id, activeChapter.id)}
             />
 
-            {/* Active Chapter Summary */}
-            <div className="rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-7 space-y-4">
+            <div className="rounded-3xl border border-[#DADCE0] bg-white p-6 sm:p-7 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded-full bg-[#0071E3]/10 px-3 py-1 text-xs font-semibold text-[#0071E3]">
+                <span className="rounded-full bg-[#E8F0FE] px-3.5 py-1 text-xs font-semibold text-[#1A73E8]">
                   Chapter {activeChapter.number} • {activeChapter.moduleTag}
                 </span>
-                <span className="inline-flex items-center gap-1 text-xs text-[#6E6E73]">
+                <span className="inline-flex items-center gap-1 text-xs text-[#5F6368]">
                   <Clock className="h-3.5 w-3.5" />
                   {activeChapter.duration}
                 </span>
               </div>
 
-              <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#1D1D1F]">
+              <h2 className="text-xl sm:text-2xl font-semibold text-[#202124]">
                 {activeChapter.title}
               </h2>
-              <p className="text-sm text-[#6E6E73] leading-relaxed">
+              <p className="text-sm text-[#5F6368] leading-relaxed">
                 {activeChapter.summary}
               </p>
 
-              <div className="pt-3 border-t border-black/[0.06]">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#86868B] mb-3">
+              <div className="pt-3 border-t border-[#E8EAED]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5F6368] mb-3">
                   Key Takeaways
                 </h3>
                 <ul className="space-y-2">
                   {activeChapter.keyTopics.map((topic) => (
                     <li
                       key={topic}
-                      className="flex items-start gap-2.5 text-sm text-[#1D1D1F]"
+                      className="flex items-start gap-2.5 text-sm text-[#202124]"
                     >
-                      <CheckCircle2 className="h-4 w-4 text-[#16A34A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-4 w-4 text-[#1E8E3E] shrink-0 mt-0.5" />
                       <span>{topic}</span>
                     </li>
                   ))}
@@ -168,20 +167,19 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
               </div>
             </div>
 
-            {/* Certification Banner */}
-            <div className="rounded-[24px] border border-black/[0.06] bg-white p-6 sm:p-7">
+            <div className="rounded-3xl border border-[#DADCE0] bg-white p-6 sm:p-7">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#16A34A]">
-                    <Award className="h-4 w-4 text-[#EAB308]" />
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1E8E3E]">
+                    <Award className="h-4 w-4 text-[#FBBC04]" />
                     Final Certification &amp; 15-MCQ Exam
                   </div>
-                  <h3 className="text-lg font-semibold text-[#1D1D1F]">
+                  <h3 className="text-lg font-semibold text-[#202124]">
                     {allCompleted
-                      ? "All 7 Chapters Completed. Claim Your Certificate."
+                      ? "All 7 Chapters Completed! Claim Your Certificate"
                       : `Complete All Chapters (${completedCount}/${course.chapters.length})`}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#6E6E73]">
+                  <p className="text-xs sm:text-sm text-[#5F6368]">
                     Enter Full Name, Father&apos;s Name, Aadhar No, WhatsApp &amp; Email,
                     pass the 15-MCQ exam, and receive your certificate via WhatsApp &amp;
                     Email.
@@ -193,7 +191,7 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
                     <button
                       type="button"
                       onClick={() => void completeAllChapters(course.id)}
-                      className="rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] px-4 py-2.5 text-xs font-medium text-[#1D1D1F] cursor-pointer"
+                      className="rounded-full border border-[#DADCE0] bg-[#F8F9FA] hover:bg-[#E8F0FE] px-4 py-2.5 text-xs font-medium text-[#1A73E8] cursor-pointer"
                     >
                       Mark All Done
                     </button>
@@ -209,7 +207,7 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
                   ) : (
                     <Link
                       href="/certificate"
-                      className="inline-flex items-center gap-1 rounded-full border border-black/[0.1] px-4 py-2.5 text-xs font-medium text-[#1D1D1F] hover:bg-[#F5F5F7]"
+                      className="inline-flex items-center gap-1 rounded-full border border-[#DADCE0] px-4 py-2.5 text-xs font-medium text-[#202124] hover:bg-[#F8F9FA]"
                     >
                       Exam Portal
                     </Link>
@@ -221,19 +219,19 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
 
           {/* Right: Chapter-Wise Playlist */}
           <div className="lg:col-span-4 space-y-5">
-            <div className="rounded-[24px] border border-black/[0.06] bg-white p-5 sm:p-6 space-y-4">
+            <div className="rounded-3xl border border-[#DADCE0] bg-white p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-semibold text-[#1D1D1F]">
-                  Chapters
+                <h3 className="text-base font-semibold text-[#202124]">
+                  Chapter-Wise Syllabus
                 </h3>
-                <span className="rounded-full bg-[#F5F5F7] px-3 py-1 text-xs font-semibold text-[#1D1D1F]">
+                <span className="rounded-full bg-[#E8F0FE] px-3 py-1 text-xs font-semibold text-[#1A73E8]">
                   {completedCount}/{course.chapters.length}
                 </span>
               </div>
 
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E8E8ED]">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#E8EAED]">
                 <div
-                  className="h-full rounded-full bg-[#16A34A] transition-all duration-500"
+                  className="h-full rounded-full bg-[#1E8E3E] transition-all duration-500"
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
@@ -242,7 +240,7 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
                 <button
                   type="button"
                   onClick={() => openAuthModal(course.id)}
-                  className="w-full rounded-full bg-[#F5F5F7] hover:bg-[#E8E8ED] py-2.5 px-3 text-xs font-medium text-[#0071E3] cursor-pointer"
+                  className="w-full rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] py-2.5 px-3 text-xs font-medium text-[#1A73E8] cursor-pointer"
                 >
                   Sign in with Google (@me) to save progress
                 </button>
@@ -261,8 +259,8 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
                       onClick={() => setActiveChapterId(ch.id)}
                       className={`w-full text-left rounded-2xl border p-3.5 transition-all cursor-pointer ${
                         isActive
-                          ? "border-[#0071E3] bg-[#0071E3]/[0.04]"
-                          : "border-black/[0.06] bg-white hover:bg-[#F5F5F7]"
+                          ? "border-[#1A73E8] bg-[#E8F0FE]/50"
+                          : "border-[#E8EAED] bg-white hover:bg-[#F8F9FA]"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2.5">
@@ -270,10 +268,10 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
                           <span
                             className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
                               done
-                                ? "bg-[#16A34A] text-white"
+                                ? "bg-[#1E8E3E] text-white"
                                 : locked
-                                  ? "bg-[#E8E8ED] text-[#6E6E73]"
-                                  : "bg-[#0071E3] text-white"
+                                  ? "bg-[#E8EAED] text-[#5F6368]"
+                                  : "bg-[#1A73E8] text-white"
                             }`}
                           >
                             {done ? (
@@ -287,26 +285,26 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
 
                           <div>
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="text-[11px] font-medium text-[#6E6E73]">
+                              <span className="text-[11px] font-medium text-[#5F6368]">
                                 Ch. {ch.number}
                               </span>
                               {ch.isFree ? (
-                                <span className="rounded-full bg-[#16A34A]/15 px-2 py-0.5 text-[10px] font-semibold text-[#16A34A]">
+                                <span className="rounded-full bg-[#E6F4EA] px-2 py-0.5 text-[10px] font-semibold text-[#1E8E3E]">
                                   FREE
                                 </span>
                               ) : locked ? (
-                                <span className="rounded-full bg-[#FACC15]/40 px-2 py-0.5 text-[10px] font-semibold text-[#1D1D1F]">
+                                <span className="rounded-full bg-[#FEF7E0] px-2 py-0.5 text-[10px] font-semibold text-[#B06000]">
                                   ₹499
                                 </span>
                               ) : null}
                             </div>
-                            <p className="text-xs sm:text-sm font-medium text-[#1D1D1F] mt-0.5">
+                            <p className="text-xs sm:text-sm font-medium text-[#202124] mt-0.5">
                               {ch.title}
                             </p>
                           </div>
                         </div>
 
-                        <span className="font-mono text-[11px] text-[#86868B] shrink-0">
+                        <span className="font-mono text-[11px] text-[#5F6368] shrink-0">
                           {ch.duration}
                         </span>
                       </div>
@@ -316,30 +314,30 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
               </div>
 
               {!enrolled && (
-                <div className="rounded-2xl bg-[#1D1D1F] p-5 text-white space-y-3">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#FACC15]">
-                    <Sparkles className="h-3.5 w-3.5" />
+                <div className="rounded-2xl bg-[#E8F0FE] border border-[#D2E3FC] p-5 space-y-3">
+                  <div className="flex items-center gap-1.5 text-xs font-semibold text-[#1A73E8]">
+                    <Sparkles className="h-3.5 w-3.5 text-[#FBBC04]" />
                     Unlock Full Access
                   </div>
-                  <p className="text-xs text-[#A1A1A6] leading-relaxed">
+                  <p className="text-xs text-[#5F6368] leading-relaxed">
                     Pay ₹499 once via Razorpay to unlock Chapters 2–7 and the 15-MCQ
                     certificate exam.
                   </p>
                   <button
                     type="button"
                     onClick={() => void startEnrollmentCheckout(course.id)}
-                    className="w-full rounded-full bg-[#0071E3] hover:bg-[#0077ED] py-2.5 text-xs font-medium text-white transition-colors cursor-pointer"
+                    className="w-full rounded-full bg-[#1A73E8] hover:bg-[#1765CC] py-2.5 text-xs font-medium text-white transition-colors cursor-pointer"
                   >
                     Enroll via Razorpay — ₹499
                   </button>
                 </div>
               )}
 
-              <div className="flex items-center gap-2 rounded-2xl bg-[#F5F5F7] p-3.5 text-[11px] text-[#6E6E73]">
-                <ShieldCheck className="h-4 w-4 text-[#16A34A] shrink-0" />
+              <div className="flex items-center gap-2 rounded-2xl bg-[#F8F9FA] p-3.5 text-[11px] text-[#5F6368]">
+                <ShieldCheck className="h-4 w-4 text-[#1E8E3E] shrink-0" />
                 <span>
                   Verified certificate via{" "}
-                  <strong className="text-[#1D1D1F]">{BRAND_INFO.officialDomain}</strong>
+                  <strong className="text-[#202124]">{BRAND_INFO.officialDomain}</strong>
                 </span>
               </div>
             </div>
