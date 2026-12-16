@@ -33,16 +33,15 @@ export default function CoursesPage() {
               Course Catalog • Drishti Computer Education Hasimara
             </span>
             <h1 className="text-3xl sm:text-5xl font-semibold tracking-[-0.03em] text-[#202124]">
-              Choose Your Recorded Video Course
+              Choose Your Chapter-Wise Course
             </h1>
             <p className="text-sm sm:text-base text-[#5F6368]">
               Taught by <strong className="text-[#202124]">Nitin Sir (Nitin Tirkey)</strong>.
-              Watch the Introduction chapter free, sign in with Google (@me), and unlock
+              Start the Introduction chapter free, sign in with Google (@me), and unlock
               lifetime access via Razorpay for ₹499.
             </p>
           </motion.div>
 
-          {/* Automated Sliding Pictures & Graphics */}
           <AutoSlidingShowcase slides={SHOWCASE_SLIDES} intervalMs={4000} />
         </div>
       </AuroraGridBackground>
@@ -56,29 +55,38 @@ export default function CoursesPage() {
               Select a Course
             </h2>
             <p className="text-xs sm:text-sm text-[#5F6368] mt-0.5">
-              One-time Razorpay fee • Chapter-wise recorded HD • 15-MCQ Certificate included
+              One-time Razorpay fee • Chapter-wise lessons &amp; PDFs • 15-MCQ Certificate
             </p>
           </div>
 
+          {/* Google Material 3 Animated Segmented Tabs */}
           <div className="inline-flex items-center gap-1 rounded-full border border-[#DADCE0] bg-white p-1 self-start">
             {[
               { id: "all", label: "All (2)" },
               { id: "active", label: "Available Now" },
               { id: "coming_soon", label: "Coming Soon" },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setFilter(tab.id as "all" | "active" | "coming_soon")}
-                className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all cursor-pointer ${
-                  filter === tab.id
-                    ? "bg-[#1A73E8] text-white"
-                    : "text-[#5F6368] hover:text-[#202124]"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+            ].map((tab) => {
+              const isSelected = filter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setFilter(tab.id as "all" | "active" | "coming_soon")}
+                  className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    isSelected ? "text-white" : "text-[#5F6368] hover:text-[#202124]"
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="courseFilterPill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#1A73E8]"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 

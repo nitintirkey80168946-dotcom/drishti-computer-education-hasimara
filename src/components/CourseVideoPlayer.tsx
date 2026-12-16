@@ -194,7 +194,7 @@ export function CourseVideoPlayer({
           >
             <span className="flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#202124] shadow-2xl hover:scale-105 transition-transform">
               <Play className="h-4 w-4 fill-[#1A73E8] text-[#1A73E8]" />
-              Play Recorded Lesson
+              Start Interactive Lesson
             </span>
           </button>
         )}
@@ -203,7 +203,7 @@ export function CourseVideoPlayer({
           <span>
             Slide {slideIdx + 1} / {slideCount}
           </span>
-          <span>HD Recorded Classroom</span>
+          <span>Interactive Classroom</span>
         </div>
       </div>
 

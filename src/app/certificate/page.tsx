@@ -635,7 +635,7 @@ export default function CertificatePage() {
                 </p>
 
                 <p className="max-w-2xl mx-auto text-sm sm:text-base text-[#5F6368] leading-relaxed pt-2">
-                  for completing all 7 recorded chapters and passing the 15-MCQ exam with{" "}
+                  for completing all 7 chapters and passing the 15-MCQ exam with{" "}
                   <strong className="text-[#1E8E3E]">
                     {activeCert.score}/{activeCert.totalQuestions}
                   </strong>{" "}

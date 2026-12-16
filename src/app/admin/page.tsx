@@ -257,10 +257,20 @@ export default function AdminSheetsPage() {
 
             <ol className="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-[#5F6368]">
               <li>
-                Create a Google Sheet and open <strong>Extensions → Apps Script</strong>.
+                Open your live Google Sheet:{" "}
+                <a
+                  href="https://docs.google.com/spreadsheets/d/1S9oW_B1f0qV0G3JIiTMfFykScFdq8s3NHbuse5owQ7c/edit"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-[#1A73E8] underline"
+                >
+                  Drishti Computer Education Hasimara - Students &amp; 15-MCQ Records
+                </a>{" "}
+                (already created with <code>Students</code> &amp; <code>Student_QA</code> tabs).
               </li>
               <li>
-                Paste the script below, click <strong>Deploy → New deployment → Web app</strong>{" "}
+                In that sheet, open <strong>Extensions → Apps Script</strong>, paste the
+                script below, and click <strong>Deploy → New deployment → Web app</strong>{" "}
                 (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).
               </li>
               <li>

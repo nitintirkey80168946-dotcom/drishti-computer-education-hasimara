@@ -9,9 +9,9 @@ import { RazorpayModal } from "@/components/RazorpayModal";
 import { ToastBanner } from "@/components/ToastBanner";
 
 export const metadata: Metadata = {
-  title: "Drishti Computer Education Hasimara | AI & Computer Video Courses",
+  title: "Drishti Computer Education Hasimara | AI & Office Skills Academy",
   description:
-    "Recorded chapter-wise AI & Computer courses by Nitin Tirkey (Nitin Sir) at Drishti Computer Education Hasimara, Old Hasimara, Near SBI Bank, 2nd Floor Global Online Cafe. Verified via drishticomputereducation.com.",
+    "Chapter-wise AI & Computer courses by Nitin Tirkey (Nitin Sir) at Drishti Computer Education Hasimara, Old Hasimara, Near SBI Bank, 2nd Floor Global Online Cafe. Verified via drishticomputereducation.com.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -26,9 +26,9 @@ export function Footer() {
             </div>
 
             <p className="text-sm leading-relaxed max-w-md">
-              Practical chapter-wise recorded video courses designed by{" "}
+              Practical chapter-wise AI &amp; Office skills training designed by{" "}
               <strong className="text-[#202124]">Nitin Tirkey (Nitin Sir)</strong>.
-              Start with Chapter 1 free, unlock full access for ₹499 via Razorpay, and
+              Start Chapter 1 free, unlock full access for ₹499 via Razorpay, and
               receive your verified certificate on WhatsApp &amp; Email.
             </p>
 

@@ -54,6 +54,18 @@ body {
   }
 }
 
+@keyframes google-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 .animate-shimmer-sweep {
   animation: shimmer-sweep 3s infinite ease-in-out;
 }
@@ -69,17 +81,27 @@ body {
 .google-bar-gradient {
   background: linear-gradient(
     90deg,
-    #1a73e8 0%,
-    #1a73e8 34%,
-    #fbbc04 34%,
-    #fbbc04 67%,
-    #1e8e3e 67%,
-    #1e8e3e 100%
+    #1a73e8,
+    #fbbc04,
+    #1e8e3e,
+    #1a73e8,
+    #fbbc04
   );
+  background-size: 250% 100%;
+  animation: google-gradient-flow 8s ease infinite;
+}
+
+.google-text-gradient {
+  background: linear-gradient(120deg, #1a73e8 0%, #1e8e3e 50%, #1a73e8 100%);
+  background-size: 200% auto;
+  animation: google-gradient-flow 6s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .bg-google-dots {
-  background-image: radial-gradient(rgba(26, 115, 232, 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(26, 115, 232, 0.11) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 

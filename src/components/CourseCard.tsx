@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -50,49 +51,58 @@ export function CourseCard({ course }: { course: CourseItem }) {
       }
     >
       <div className="flex flex-col h-full">
-        {/* Media Thumbnail */}
+        {/* Clean, Uncovered Course Artwork */}
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F8F9FA] border-b border-[#E8EAED]">
-          <motion.img
+          <motion.div
             whileHover={{ scale: 1.03 }}
-            transition={{ duration: 0.4 }}
-            src={course.image}
-            alt={course.title}
-            className="h-full w-full object-cover"
-          />
-          <div className="absolute top-3.5 left-3.5">
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold shadow-xs ${
-                isComingSoon
-                  ? "bg-[#FBBC04] text-[#202124]"
-                  : "bg-[#1A73E8] text-white"
-              }`}
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              {course.badge}
-            </span>
-          </div>
-
-          {!isComingSoon && (
-            <div className="absolute bottom-3.5 right-3.5 rounded-full bg-white/95 backdrop-blur-sm px-4 py-1.5 shadow-md border border-[#DADCE0] flex items-baseline gap-1.5">
-              <span className="text-lg font-semibold text-[#1E8E3E]">
-                ₹{course.priceInr}
-              </span>
-              <span className="text-xs line-through text-[#5F6368]">
-                ₹{course.originalPriceInr}
-              </span>
-            </div>
-          )}
+            transition={{ duration: 0.4, ease: [0.2, 0, 0, 1] }}
+            className="relative h-full w-full"
+          >
+            <Image
+              src={course.image}
+              alt={course.title}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+              unoptimized={course.image.endsWith(".svg")}
+            />
+          </motion.div>
         </div>
 
         {/* Body */}
         <div className="flex flex-1 flex-col justify-between p-6 sm:p-7 space-y-5">
           <div className="space-y-3">
+            {/* Status Badge + Price Row (Below image, never covering artwork) */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold ${
+                  isComingSoon
+                    ? "bg-[#FEF7E0] text-[#B06000] border border-[#FEEFC3]"
+                    : "bg-[#E8F0FE] text-[#1A73E8] border border-[#D2E3FC]"
+                }`}
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                {course.badge}
+              </span>
+
+              {!isComingSoon && (
+                <div className="inline-flex items-baseline gap-1.5 rounded-full bg-[#E6F4EA] border border-[#CEEAD6] px-3.5 py-1">
+                  <span className="text-base font-semibold text-[#1E8E3E]">
+                    ₹{course.priceInr}
+                  </span>
+                  <span className="text-xs line-through text-[#5F6368]">
+                    ₹{course.originalPriceInr}
+                  </span>
+                </div>
+              )}
+            </div>
+
             <div className="flex items-center justify-between text-xs font-medium text-[#5F6368]">
               <span className="inline-flex items-center gap-1.5 text-[#1A73E8]">
                 <BookOpen className="h-3.5 w-3.5" />
                 {course.durationLabel}
               </span>
-              <span>Recorded HD</span>
+              <span>Interactive Lessons</span>
             </div>
 
             <h3 className="text-2xl font-semibold tracking-[-0.02em] text-[#202124]">
@@ -157,7 +167,7 @@ export function CourseCard({ course }: { course: CourseItem }) {
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#DADCE0] bg-white hover:bg-[#F8F9FA] px-4 py-2.5 text-sm font-medium text-[#1A73E8] transition-colors"
                 >
                   <PlayCircle className="h-4 w-4" />
-                  {enrolled ? "Open Classroom" : "Free Intro Video"}
+                  {enrolled ? "Open Classroom" : "Free Intro Lesson"}
                   <ChevronRight className="h-4 w-4" />
                 </Link>
 

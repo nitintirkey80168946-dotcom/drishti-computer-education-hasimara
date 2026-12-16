@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -49,7 +50,7 @@ export default function HomePage() {
 
   return (
     <div className="bg-white text-[#202124]">
-      {/* GOOGLE CAREER CERTIFICATES STYLE HERO */}
+      {/* GOOGLE PRODUCT HERO */}
       <AuroraGridBackground className="border-b border-[#E8EAED]">
         <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
@@ -57,7 +58,7 @@ export default function HomePage() {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
+              transition={{ duration: 0.55, ease: [0.2, 0, 0, 1] }}
               className="lg:col-span-7 space-y-6"
             >
               <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#CEEAD6] bg-[#E6F4EA] px-4 py-1.5 text-xs font-medium text-[#1E8E3E]">
@@ -76,15 +77,13 @@ export default function HomePage() {
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-[#202124] leading-[1.08]">
                 Master{" "}
-                <span className="bg-gradient-to-r from-[#1A73E8] via-[#1E8E3E] to-[#1A73E8] bg-clip-text text-transparent">
-                  AI for Office Work
-                </span>{" "}
-                with Chapter-Wise Recorded Classes
+                <span className="google-text-gradient">AI for Office Work</span>{" "}
+                with Guided Chapter-Wise Training
               </h1>
 
               <p className="max-w-2xl text-base sm:text-lg text-[#5F6368] leading-relaxed">
                 Welcome to <strong className="text-[#202124]">{BRAND_INFO.name}</strong>{" "}
-                ({BRAND_INFO.address}). Watch the{" "}
+                ({BRAND_INFO.address}). Start the{" "}
                 <strong className="text-[#1E8E3E]">Introduction chapter completely FREE</strong>
                 , then unlock all 7 chapters covering{" "}
                 <strong className="text-[#202124]">
@@ -104,7 +103,7 @@ export default function HomePage() {
                   <Link href="/courses/ai-for-office-work">
                     <ShimmerButton variant="green" className="w-full sm:w-auto">
                       <PlayCircle className="h-5 w-5" />
-                      Continue Learning (Unlocked)
+                      Continue Classroom (Unlocked)
                       <ArrowRight className="h-4 w-4" />
                     </ShimmerButton>
                   </Link>
@@ -125,11 +124,11 @@ export default function HomePage() {
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#DADCE0] bg-white hover:bg-[#F8F9FA] px-6 py-3 text-sm font-medium text-[#1A73E8] transition-colors"
                 >
                   <PlayCircle className="h-5 w-5" />
-                  Watch Free Intro Chapter
+                  Start Free Intro Lesson
                 </Link>
               </div>
 
-              {/* Material Tonal Quick Facts */}
+              {/* Tonal Quick Facts */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
                 {[
                   {
@@ -139,7 +138,7 @@ export default function HomePage() {
                   },
                   {
                     label: "Free Preview",
-                    value: "Intro Video",
+                    value: "Intro Lesson",
                     style: "bg-[#E6F4EA] border-[#CEEAD6] text-[#1E8E3E]",
                   },
                   {
@@ -153,43 +152,42 @@ export default function HomePage() {
                     style: "bg-[#F8F9FA] border-[#DADCE0] text-[#202124]",
                   },
                 ].map((stat) => (
-                  <div
+                  <motion.div
                     key={stat.label}
+                    whileHover={{ y: -2 }}
+                    transition={{ duration: 0.2 }}
                     className={`rounded-2xl border px-3.5 py-2.5 ${stat.style}`}
                   >
                     <span className="block text-[11px] font-medium opacity-80">
                       {stat.label}
                     </span>
                     <span className="block text-sm font-semibold">{stat.value}</span>
-                  </div>
+                  </motion.div>
                 ))}
               </div>
             </motion.div>
 
-            {/* Hero Right Google Showcase Card */}
+            {/* Hero Right Google Showcase Card (Uncovered Image) */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.1 }}
+              transition={{ duration: 0.65, delay: 0.1, ease: [0.2, 0, 0, 1] }}
               className="lg:col-span-5"
             >
               <div className="rounded-[28px] border border-[#DADCE0] bg-white p-3.5 shadow-xl shadow-[#1A73E8]/10">
-                <div className="relative overflow-hidden rounded-2xl bg-[#F8F9FA]">
-                  <img
+                <Link
+                  href="/courses/ai-for-office-work"
+                  className="block relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#F8F9FA] group"
+                >
+                  <Image
                     src="/images/ai-office-course.jpg"
                     alt="AI for Office Work at Drishti Computer Education Hasimara"
-                    className="w-full aspect-[4/3] object-cover"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <Link
-                    href="/courses/ai-for-office-work"
-                    className="group absolute inset-0 flex items-center justify-center bg-[#202124]/15 hover:bg-[#202124]/30 transition-colors"
-                  >
-                    <span className="flex items-center gap-2.5 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#202124] shadow-lg group-hover:scale-105 transition-transform">
-                      <PlayCircle className="h-5 w-5 text-[#1A73E8]" />
-                      Play Free Intro Video
-                    </span>
-                  </Link>
-                </div>
+                </Link>
 
                 <div className="mt-3 grid grid-cols-2 gap-2.5">
                   <div className="rounded-2xl bg-[#E8F0FE] p-3.5">
@@ -241,7 +239,7 @@ export default function HomePage() {
         </MotionReveal>
       </section>
 
-      {/* GOOGLE MATERIAL 3 AUTO-SLIDING SHOWCASE */}
+      {/* AUTO-SLIDING SHOWCASE */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <MotionReveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -274,13 +272,13 @@ export default function HomePage() {
             <div className="text-center max-w-2xl mx-auto mb-12 space-y-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F0FE] px-3.5 py-1 text-xs font-semibold text-[#1A73E8]">
                 <Layers className="h-3.5 w-3.5" />
-                Recorded Video Courses
+                Chapter-Wise Courses
               </span>
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[#202124]">
                 Select Your Course
               </h2>
               <p className="text-sm sm:text-base text-[#5F6368]">
-                Watch Chapter 1 Introduction free, sign in with Google (@me), and unlock
+                Start Chapter 1 Introduction free, sign in with Google (@me), and unlock
                 lifetime access via Razorpay.
               </p>
             </div>
@@ -303,11 +301,15 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 p-6 sm:p-10 lg:p-12">
               <div className="lg:col-span-5 flex justify-center">
                 <div className="relative w-full max-w-sm">
-                  <img
-                    src={BRAND_INFO.instructor.image}
-                    alt="Nitin Tirkey - Nitin Sir"
-                    className="rounded-3xl border border-[#DADCE0] shadow-lg w-full aspect-square object-cover"
-                  />
+                  <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#DADCE0] shadow-lg">
+                    <Image
+                      src={BRAND_INFO.instructor.image}
+                      alt="Nitin Tirkey - Nitin Sir"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 384px"
+                      className="object-cover"
+                    />
+                  </div>
                   <div className="mt-4 flex items-center justify-between rounded-2xl bg-[#F8F9FA] border border-[#DADCE0] px-4 py-3">
                     <div>
                       <span className="block text-sm font-semibold text-[#202124]">
@@ -365,7 +367,7 @@ export default function HomePage() {
         </MotionReveal>
       </section>
 
-      {/* MATERIAL 3 TONAL BENTO: GOVT VERIFICATION, LOCATION & CERTIFICATION */}
+      {/* TONAL BENTO: GOVT VERIFICATION, LOCATION & CERTIFICATION */}
       <section className="bg-[#F8F9FA] border-t border-[#E8EAED] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -432,7 +434,6 @@ export default function HomePage() {
             </MotionReveal>
           </div>
 
-          {/* 4-Step Google Process Row */}
           <MotionReveal>
             <div className="rounded-3xl border border-[#DADCE0] bg-white p-6 sm:p-10">
               <div className="text-center max-w-xl mx-auto mb-8">
@@ -445,14 +446,14 @@ export default function HomePage() {
                   {
                     step: "01",
                     title: "Google Sign-In (@me)",
-                    desc: "Watch Chapter 1 free. Sign in with Google Account & User Name.",
+                    desc: "Start Chapter 1 free. Sign in with Google Account & User Name.",
                     icon: UserCheck,
                     color: "bg-[#E8F0FE] text-[#1A73E8]",
                   },
                   {
                     step: "02",
                     title: "₹499 Razorpay Unlock",
-                    desc: "Pay ₹499 once via Razorpay to unlock all 7 recorded chapters.",
+                    desc: "Pay ₹499 once via Razorpay to unlock all 7 chapters & PDFs.",
                     icon: LockOpen,
                     color: "bg-[#FEF7E0] text-[#B06000]",
                   },

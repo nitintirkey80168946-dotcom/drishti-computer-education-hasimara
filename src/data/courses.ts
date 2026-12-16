@@ -77,7 +77,7 @@ export const COURSES: CourseItem[] = [
     priceInr: 499,
     originalPriceInr: 1999,
     status: "active",
-    badge: "Bestseller • Recorded Chapter-Wise",
+    badge: "Flagship • Chapter-Wise",
     image: "/images/ai-office-course.jpg",
     instructor: "Nitin Tirkey (Nitin Sir)",
     durationLabel: "7 Chapters • Lifetime Access",
@@ -91,7 +91,7 @@ export const COURSES: CourseItem[] = [
       "Import & Export of Data",
     ],
     description:
-      "A complete practical recorded video course designed for students, office staff, and job seekers. Watch the Introduction chapter completely FREE, then unlock all chapters with a one-time ₹499 fee and earn a Govt. verified certificate from Drishti Computer Education (drishticomputereducation.com).",
+      "A complete practical chapter-wise course designed for students, office staff, and job seekers. Start the Introduction lesson completely FREE, then unlock all chapters with a one-time ₹499 fee and earn a Govt. verified certificate from Drishti Computer Education (drishticomputereducation.com).",
     chapters: [
       {
         id: "ch-1-intro",
@@ -138,7 +138,7 @@ export const COURSES: CourseItem[] = [
             points: [
               "Chapter 1 Introduction is 100% Free for every learner",
               "Sign in with Google Account + Name and unlock all chapters for ₹499 one-time",
-              "Instant Razorpay activation & lifetime recorded access",
+              "Instant Razorpay activation & lifetime chapter access",
             ],
             accent: "yellow",
             narration:
@@ -396,8 +396,8 @@ export const COURSES: CourseItem[] = [
 export const SHOWCASE_SLIDES = [
   {
     id: "slide-1",
-    tag: "Flagship Recorded Course • ₹499 Only",
-    title: "AI for Office Work — Complete 7-Chapter Video Program",
+    tag: "Flagship Course • ₹499 Only",
+    title: "AI for Office Work — Complete 7-Chapter Program",
     description:
       "Watch Chapter 1 (Introduction) completely FREE. Unlock AI Tools, Word Docx, Excel Sheets, PowerPoint, Mailing & Data Import/Export for a one-time fee of ₹499.",
     image: "/images/ai-office-course.jpg",

@@ -1,11 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play, Sparkles } from "lucide-react";
 
 /**
- * Google Material You / Gemini-inspired Clean White Backdrop with Blue, Yellow & Green tonal glow
+ * Google Product Material You Backdrop with subtle animated Blue, Yellow & Green ambient glow
  */
 export function AuroraGridBackground({
   children,
@@ -16,12 +17,16 @@ export function AuroraGridBackground({
 }) {
   return (
     <div className={`relative overflow-hidden bg-white ${className}`}>
-      <div className="pointer-events-none absolute inset-0 bg-google-dots opacity-70" />
+      <div className="pointer-events-none absolute inset-0 bg-google-dots opacity-65" />
       <motion.div
         aria-hidden
-        animate={{ opacity: [0.45, 0.75, 0.45], scale: [1, 1.05, 1] }}
-        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-        className="pointer-events-none absolute -top-36 left-1/2 -translate-x-1/2 h-[420px] w-[820px] rounded-full bg-gradient-to-r from-[#1A73E8]/12 via-[#FBBC04]/18 to-[#1E8E3E]/12 blur-3xl"
+        animate={{
+          opacity: [0.45, 0.78, 0.45],
+          scale: [1, 1.06, 1],
+          x: [0, 24, -18, 0],
+        }}
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+        className="pointer-events-none absolute -top-36 left-1/2 -translate-x-1/2 h-[420px] w-[820px] rounded-full bg-gradient-to-r from-[#1A73E8]/14 via-[#FBBC04]/20 to-[#1E8E3E]/14 blur-3xl"
       />
       <div className="relative z-10">{children}</div>
     </div>
@@ -29,7 +34,7 @@ export function AuroraGridBackground({
 }
 
 /**
- * Google Material 3 Expressive Pill CTA with specular shimmer
+ * Google Material 3 Expressive Pill CTA
  */
 export function ShimmerButton({
   children,
@@ -70,7 +75,7 @@ export function ShimmerButton({
 }
 
 /**
- * Material Design 3 Elevated Surface Card with subtle interactive highlight
+ * Google Material 3 Elevated Surface Card with smooth hover lift & radial sheen
  */
 export function SpotlightCard({
   children,
@@ -95,11 +100,13 @@ export function SpotlightCard({
   };
 
   return (
-    <div
+    <motion.div
       ref={cardRef}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25, ease: [0.2, 0, 0, 1] }}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setPos((p) => ({ ...p, opacity: 0 }))}
-      className={`relative overflow-hidden rounded-3xl border border-[#DADCE0] bg-white shadow-xs transition-all duration-300 hover:shadow-xl hover:border-[#1A73E8]/35 ${className}`}
+      className={`relative overflow-hidden rounded-[28px] border border-[#DADCE0] bg-white shadow-xs transition-shadow duration-300 hover:shadow-xl hover:border-[#1A73E8]/35 ${className}`}
     >
       <div
         className="pointer-events-none absolute -inset-px transition-opacity duration-300"
@@ -109,7 +116,7 @@ export function SpotlightCard({
         }}
       />
       <div className="relative z-10 h-full">{children}</div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -142,7 +149,7 @@ export function MotionReveal({
 }
 
 /**
- * Google-style Horizontal Assistive Skill Chips Ribbon
+ * Google-style Assistive Skill Chips Ribbon
  */
 export function InfiniteMarquee({
   items,
@@ -185,7 +192,7 @@ export interface ShowcaseSlide {
 }
 
 /**
- * Google Store / Material 3 Expressive Auto-Sliding Showcase
+ * Google Product Style Auto-Sliding Feature Showcase with Clean Uncovered Artwork
  */
 export function AutoSlidingShowcase({
   slides,
@@ -226,8 +233,18 @@ export function AutoSlidingShowcase({
         onMouseLeave={() => setPaused(false)}
         className={`relative overflow-hidden rounded-[32px] border transition-colors duration-500 ${tonalSurface} shadow-sm`}
       >
+        {/* Animated Slide Timer Progress Line */}
+        {!paused && (
+          <motion.div
+            key={`bar-${index}`}
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: intervalMs / 1000, ease: "linear" }}
+            className="h-1 origin-left bg-[#1A73E8]/70"
+          />
+        )}
+
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center min-h-[380px]">
-          {/* Left Copy */}
           <div className="lg:col-span-5 p-7 sm:p-10 lg:p-12 space-y-5">
             <AnimatePresence mode="wait">
               <motion.div
@@ -267,27 +284,33 @@ export function AutoSlidingShowcase({
             </AnimatePresence>
           </div>
 
-          {/* Right Media Stage */}
           <div className="lg:col-span-7 p-4 sm:p-6 lg:p-8">
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-[#DADCE0] bg-white shadow-md">
               <AnimatePresence mode="wait">
-                <motion.img
+                <motion.div
                   key={current.image + current.id}
-                  src={current.image}
-                  alt={current.title}
                   initial={{ opacity: 0, scale: 1.03 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.98 }}
                   transition={{ duration: 0.45 }}
-                  className="h-full w-full object-cover"
-                />
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src={current.image}
+                    alt={current.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    className="object-cover"
+                    unoptimized={current.image.endsWith(".svg")}
+                  />
+                </motion.div>
               </AnimatePresence>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Material 3 Carousel Controls */}
+      {/* Material 3 Controls */}
       <div className="flex items-center justify-center gap-2.5">
         <button
           type="button"
