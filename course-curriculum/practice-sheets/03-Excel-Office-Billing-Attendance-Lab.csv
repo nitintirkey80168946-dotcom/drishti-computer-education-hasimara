@@ -1,0 +1,9 @@
+Student_ID,Student_Name,Module,Batch,Fee_INR,Payment_Status,Attendance_Pct,MCQ_Score
+101,Rahul Sharma,AI for Office Work,Morning,499,Paid,96,14
+102,Sneha Paul,AI for Office Work,Morning,499,Paid,92,15
+103,Bikash Oraon,AI for Office Work,Evening,0,Intro Free,40,0
+104,Puja Chetry,AI for Office Work,Evening,499,Paid,88,13
+105,Ankit Thapa,AI for Office Work,Morning,499,Paid,95,12
+106,Riya Lama,AI for Office Work,Evening,499,Paid,84,11
+107,Suman Das,AI for Office Work,Morning,0,Pending,65,0
+108,Neha Gupta,AI for Office Work,Evening,499,Paid,98,15

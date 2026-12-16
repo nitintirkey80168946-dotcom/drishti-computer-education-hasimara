@@ -10,6 +10,10 @@ export interface LessonChapter {
   keyTopics: string[];
   /** Optional external .mp4 / .webm URL if uploaded later */
   videoUrl?: string;
+  /** Printable chapter PDF guide */
+  pdfUrl?: string;
+  /** Optional student practice sheet file */
+  practiceUrl?: string;
   /** Interactive lesson slides rendered in the built-in course video player */
   slides: {
     heading: string;
@@ -97,6 +101,8 @@ export const COURSES: CourseItem[] = [
         duration: "08:45",
         durationSeconds: 36,
         isFree: true,
+        pdfUrl: "/curriculum/pdfs/01-Chapter-1-Introduction-to-AI-for-Office-Work.pdf",
+        practiceUrl: "/curriculum/practice-sheets/01-AI-Prompt-Engineering-Practice-Sheet.md",
         summary:
           "Welcome to Drishti Computer Education Hasimara! Meet Nitin Sir and learn how AI transforms daily office work—saving 10+ hours every week across documents, spreadsheets, slides, and email.",
         keyTopics: [
@@ -148,6 +154,8 @@ export const COURSES: CourseItem[] = [
         duration: "18:20",
         durationSeconds: 42,
         isFree: false,
+        pdfUrl: "/curriculum/pdfs/02-Chapter-2-AI-and-Smart-Productivity-Tools.pdf",
+        practiceUrl: "/curriculum/practice-sheets/01-AI-Prompt-Engineering-Practice-Sheet.md",
         summary:
           "Learn prompt engineering frameworks for ChatGPT, Gemini, and Microsoft Copilot to draft notices, summarize long PDFs, translate regional letters, and automate repetitive desk work.",
         keyTopics: [
@@ -188,6 +196,8 @@ export const COURSES: CourseItem[] = [
         duration: "22:15",
         durationSeconds: 42,
         isFree: false,
+        pdfUrl: "/curriculum/pdfs/03-Chapter-3-Word-Docx-and-Mail-Merge.pdf",
+        practiceUrl: "/curriculum/practice-sheets/02-Word-MailMerge-Students-Data.csv",
         summary:
           "Create crisp official letters, resumes, invoices, and multi-page reports in Microsoft Word (.docx) using AI drafting, styles, headers/footers, tables, and Mail Merge.",
         keyTopics: [
@@ -228,6 +238,8 @@ export const COURSES: CourseItem[] = [
         duration: "28:40",
         durationSeconds: 45,
         isFree: false,
+        pdfUrl: "/curriculum/pdfs/04-Chapter-4-Excel-Sheets-Formulas-and-Pivot.pdf",
+        practiceUrl: "/curriculum/practice-sheets/03-Excel-Office-Billing-Attendance-Lab.csv",
         summary:
           "Become the go-to Excel expert in your office. Master XLOOKUP/VLOOKUP, IF/SUMIFS, Pivot Tables, Conditional Formatting, and AI formula generation.",
         keyTopics: [
@@ -268,6 +280,8 @@ export const COURSES: CourseItem[] = [
         duration: "19:50",
         durationSeconds: 40,
         isFree: false,
+        pdfUrl: "/curriculum/pdfs/05-Chapter-5-PowerPoint-Executive-Slides.pdf",
+        practiceUrl: "/curriculum/practice-sheets/04-PowerPoint-Executive-Deck-Brief.md",
         summary:
           "Design modern, persuasive PowerPoint presentations in minutes using AI outline generation, Slide Master, SmartArt infographics, and clean UI/UX layout rules.",
         keyTopics: [
@@ -297,6 +311,8 @@ export const COURSES: CourseItem[] = [
         duration: "15:30",
         durationSeconds: 38,
         isFree: false,
+        pdfUrl: "/curriculum/pdfs/06-Chapter-6-Professional-Mailing-Workflows.pdf",
+        practiceUrl: "/curriculum/practice-sheets/05-Professional-Mailing-Templates-Lab.md",
         summary:
           "Write crisp, respectful, and high-response emails using AI. Master Gmail & Outlook productivity: CC/BCC etiquette, templates, scheduling, signatures, and bulk mail workflows.",
         keyTopics: [
@@ -326,6 +342,8 @@ export const COURSES: CourseItem[] = [
         duration: "21:10",
         durationSeconds: 42,
         isFree: false,
+        pdfUrl: "/curriculum/pdfs/07-Chapter-7-Data-Import-Export-and-Course-Ending.pdf",
+        practiceUrl: "/curriculum/practice-sheets/06-Data-Import-Export-Messy-Raw.csv",
         summary:
           "Move data seamlessly between platforms without corruption. Handle CSV UTF-8 encoding, PDF-to-Excel table extraction, Google Sheets sync, and backup exports.",
         keyTopics: [

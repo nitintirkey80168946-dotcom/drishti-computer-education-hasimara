@@ -1,0 +1,29 @@
+<svg width="920" height="360" viewBox="0 0 920 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="360" rx="24" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="2"/>
+  <rect width="920" height="54" rx="24" fill="#E6F4EA"/>
+  <text x="28" y="34" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#1E8E3E">Excel Sheets Lab: XLOOKUP, SUMIFS &amp; Pivot Table Summary</text>
+
+  <!-- Formula Bar -->
+  <rect x="28" y="72" width="864" height="40" rx="10" fill="#F8F9FA" stroke="#DADCE0"/>
+  <text x="44" y="97" font-family="monospace" font-size="13" font-weight="700" fill="#1A73E8">fx  =SUMIFS(D2:D8, C2:C8, "AI Office", E2:E8, "Paid")</text>
+
+  <!-- Spreadsheet Table -->
+  <rect x="28" y="128" width="530" height="198" rx="12" fill="#FFFFFF" stroke="#DADCE0"/>
+  <rect x="28" y="128" width="530" height="34" rx="12" fill="#F1F3F4"/>
+  <text x="44" y="150" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#202124">ID   | Student Name    | Course    | Fee   | Status</text>
+  <text x="44" y="182" font-family="monospace" font-size="12" fill="#202124">101  | Rahul Sharma    | AI Office | ₹499  | Paid</text>
+  <text x="44" y="210" font-family="monospace" font-size="12" fill="#202124">102  | Sneha Paul      | AI Office | ₹499  | Paid</text>
+  <text x="44" y="238" font-family="monospace" font-size="12" fill="#202124">103  | Bikash Oraon    | AI Office | ₹0    | Intro Free</text>
+  <text x="44" y="266" font-family="monospace" font-size="12" fill="#202124">104  | Puja Chetry     | AI Office | ₹499  | Paid</text>
+  <rect x="466" y="166" width="76" height="22" rx="11" fill="#E6F4EA"/>
+  <text x="504" y="181" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" fill="#1E8E3E">Paid</text>
+
+  <!-- Pivot Summary Card -->
+  <rect x="578" y="128" width="314" height="198" rx="16" fill="#E8F0FE" stroke="#1A73E8"/>
+  <text x="598" y="160" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#1A73E8">Pivot Table Output</text>
+  <text x="598" y="192" font-family="Arial, sans-serif" font-size="13" fill="#202124">Paid Enrollments: 3 Students</text>
+  <text x="598" y="218" font-family="Arial, sans-serif" font-size="13" fill="#202124">Total Fee Collected: ₹1,497</text>
+  <rect x="598" y="244" width="274" height="58" rx="12" fill="#FFFFFF"/>
+  <text x="614" y="268" font-family="monospace" font-size="11" font-weight="700" fill="#1E8E3E">=XLOOKUP(102, A:A, B:B)</text>
+  <text x="614" y="288" font-family="Arial, sans-serif" font-size="12" fill="#5F6368">Result → "Sneha Paul"</text>
+</svg>

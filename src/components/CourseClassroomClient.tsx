@@ -9,6 +9,8 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
+  Download,
+  FileText,
   Lock,
   LockOpen,
   PlayCircle,
@@ -165,6 +167,40 @@ export function CourseClassroomClient({ slug }: { slug: string }) {
                   ))}
                 </ul>
               </div>
+
+              {/* Download Chapter PDF & Practice Sheet */}
+              {!isChapterLocked && (activeChapter.pdfUrl || activeChapter.practiceUrl) && (
+                <div className="pt-4 border-t border-[#E8EAED] flex flex-wrap gap-2.5">
+                  {activeChapter.pdfUrl && (
+                    <a
+                      href={activeChapter.pdfUrl}
+                      download
+                      className="inline-flex items-center gap-2 rounded-full bg-[#E8F0FE] hover:bg-[#D2E3FC] px-4 py-2 text-xs font-semibold text-[#1A73E8] transition-colors"
+                    >
+                      <Download className="h-3.5 w-3.5" />
+                      Download Chapter {activeChapter.number} PDF Guide
+                    </a>
+                  )}
+                  {activeChapter.practiceUrl && (
+                    <a
+                      href={activeChapter.practiceUrl}
+                      download
+                      className="inline-flex items-center gap-2 rounded-full bg-[#E6F4EA] hover:bg-[#CEEAD6] px-4 py-2 text-xs font-semibold text-[#1E8E3E] transition-colors"
+                    >
+                      <FileText className="h-3.5 w-3.5" />
+                      Download Student Practice Sheet
+                    </a>
+                  )}
+                  <a
+                    href="/curriculum/pdfs/08-Student-Practice-Workbook-and-15-MCQ-Guide.pdf"
+                    download
+                    className="inline-flex items-center gap-2 rounded-full bg-[#FEF7E0] hover:bg-[#FEEFC3] px-4 py-2 text-xs font-semibold text-[#B06000] transition-colors"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    Practice Workbook PDF
+                  </a>
+                </div>
+              )}
             </div>
 
             <div className="rounded-3xl border border-[#DADCE0] bg-white p-6 sm:p-7">

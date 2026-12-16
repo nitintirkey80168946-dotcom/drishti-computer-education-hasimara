@@ -1,0 +1,34 @@
+<svg width="920" height="360" viewBox="0 0 920 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="360" rx="24" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+  <text x="32" y="42" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#202124">PowerPoint UI/UX Design: Slide Master &amp; The 6x6 Rule</text>
+
+  <!-- Bad Slide -->
+  <rect x="32" y="70" width="405" height="252" rx="16" fill="#FFFFFF" stroke="#EA4335" stroke-width="2"/>
+  <rect x="32" y="70" width="405" height="38" rx="16" fill="#FCE8E6"/>
+  <text x="50" y="95" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#C5221F">✗ AVOID: Wall of Text (Hard to Read)</text>
+  <rect x="52" y="130" width="360" height="10" rx="5" fill="#DADCE0"/>
+  <rect x="52" y="150" width="340" height="10" rx="5" fill="#DADCE0"/>
+  <rect x="52" y="170" width="355" height="10" rx="5" fill="#DADCE0"/>
+  <rect x="52" y="190" width="320" height="10" rx="5" fill="#DADCE0"/>
+  <rect x="52" y="210" width="350" height="10" rx="5" fill="#DADCE0"/>
+  <rect x="52" y="230" width="330" height="10" rx="5" fill="#DADCE0"/>
+  <text x="52" y="285" font-family="Arial, sans-serif" font-size="12" fill="#5F6368">Too much paragraph text, no brand colors, no charts.</text>
+
+  <!-- Good Slide -->
+  <rect x="478" y="70" width="410" height="252" rx="16" fill="#FFFFFF" stroke="#1E8E3E" stroke-width="2"/>
+  <rect x="478" y="70" width="410" height="38" rx="16" fill="#E6F4EA"/>
+  <text x="496" y="95" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#1E8E3E">✓ NITIN SIR RULE: Slide Master + 6x6 Hierarchy</text>
+  <text x="500" y="140" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1A73E8">Q4 Office Productivity Impact</text>
+  <circle cx="510" cy="172" r="5" fill="#1E8E3E"/>
+  <text x="524" y="176" font-family="Arial, sans-serif" font-size="13" fill="#202124">70% faster drafting with AI</text>
+  <circle cx="510" cy="202" r="5" fill="#FBBC04"/>
+  <text x="524" y="206" font-family="Arial, sans-serif" font-size="13" fill="#202124">Zero Mail Merge errors</text>
+  <circle cx="510" cy="232" r="5" fill="#1A73E8"/>
+  <text x="524" y="236" font-family="Arial, sans-serif" font-size="13" fill="#202124">Automated Excel Pivot KPIs</text>
+
+  <!-- Mini Bar Chart -->
+  <rect x="735" y="160" width="26" height="80" rx="6" fill="#D2E3FC"/>
+  <rect x="772" y="140" width="26" height="100" rx="6" fill="#1A73E8"/>
+  <rect x="809" y="118" width="26" height="122" rx="6" fill="#1E8E3E"/>
+  <text x="500" y="295" font-family="Arial, sans-serif" font-size="11" fill="#5F6368">Footer locked in Slide Master: Drishti Computer Education Hasimara</text>
+</svg>

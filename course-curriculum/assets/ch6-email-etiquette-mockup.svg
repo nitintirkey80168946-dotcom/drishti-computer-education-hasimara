@@ -1,0 +1,19 @@
+<svg width="920" height="360" viewBox="0 0 920 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="360" rx="24" fill="#FFFFFF" stroke="#1A73E8" stroke-width="2"/>
+  <rect width="920" height="52" rx="24" fill="#E8F0FE"/>
+  <text x="32" y="33" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#1A73E8">Professional Email Compose Blueprint (To / CC / BCC + Signature)</text>
+
+  <rect x="32" y="72" width="856" height="40" rx="10" fill="#F8F9FA" stroke="#DADCE0"/>
+  <text x="50" y="97" font-family="Arial, sans-serif" font-size="13" fill="#202124"><tspan font-weight="700" fill="#1A73E8">To:</tspan> students-desk@drishticomputereducation.com   |   <tspan font-weight="700" fill="#B06000">CC:</tspan> manager@office.com   |   <tspan font-weight="700" fill="#1E8E3E">BCC:</tspan> 50 External Clients (Hidden!)</text>
+
+  <rect x="32" y="122" width="856" height="40" rx="10" fill="#F8F9FA" stroke="#DADCE0"/>
+  <text x="50" y="147" font-family="Arial, sans-serif" font-size="13" fill="#202124"><tspan font-weight="700">Subject:</tspan> [Schedule] Final 15-MCQ Exam &amp; Certificate Dispatch — AI for Office Work</text>
+
+  <rect x="32" y="174" width="856" height="154" rx="14" fill="#FFFFFF" stroke="#DADCE0"/>
+  <text x="50" y="204" font-family="Arial, sans-serif" font-size="13" fill="#202124">Dear Student,</text>
+  <text x="50" y="228" font-family="Arial, sans-serif" font-size="13" fill="#5F6368">Congratulations on completing Chapters 1–7! Please submit your details and 15-MCQ test by Friday.</text>
+  <text x="50" y="262" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#1A73E8">Regards, Nitin Tirkey (Nitin Sir) — Drishti Computer Education Hasimara</text>
+  <text x="50" y="282" font-family="Arial, sans-serif" font-size="11" fill="#5F6368">Old Hasimara, Near SBI Bank, 2nd Floor Global Online Cafe • drishticomputereducation.com</text>
+  <rect x="740" y="274" width="128" height="38" rx="19" fill="#1A73E8"/>
+  <text x="804" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Schedule Send</text>
+</svg>

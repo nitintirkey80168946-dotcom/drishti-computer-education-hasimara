@@ -1,0 +1,44 @@
+<svg width="920" height="360" viewBox="0 0 920 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="920" height="360" rx="24" fill="#F8F9FA" stroke="#DADCE0" stroke-width="2"/>
+  <text x="36" y="46" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#202124">Course Roadmap: From Free Intro to Verified Certificate</text>
+  <text x="36" y="70" font-family="Arial, sans-serif" font-size="13" fill="#5F6368">Drishti Computer Education Hasimara • Nitin Sir (4 Years Experience IT Educator)</text>
+
+  <!-- Step Boxes -->
+  <rect x="36" y="105" width="195" height="190" rx="18" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="2"/>
+  <circle cx="68" cy="140" r="18" fill="#1E8E3E"/>
+  <text x="68" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+  <text x="54" y="182" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#202124">Ch. 1 Free Intro</text>
+  <text x="54" y="206" font-family="Arial, sans-serif" font-size="12" fill="#3C4043">Watch Intro Free</text>
+  <text x="54" y="226" font-family="Arial, sans-serif" font-size="12" fill="#3C4043">Sign in Google (@me)</text>
+  <text x="54" y="246" font-family="Arial, sans-serif" font-size="12" fill="#1E8E3E" font-weight="700">100% Free Preview</text>
+
+  <path d="M238 200 H262" stroke="#5F6368" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="266" y="105" width="195" height="190" rx="18" fill="#E8F0FE" stroke="#1A73E8" stroke-width="2"/>
+  <circle cx="298" cy="140" r="18" fill="#1A73E8"/>
+  <text x="298" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+  <text x="284" y="182" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#202124">₹499 Unlock</text>
+  <text x="284" y="206" font-family="Arial, sans-serif" font-size="12" fill="#3C4043">Razorpay One-Time</text>
+  <text x="284" y="226" font-family="Arial, sans-serif" font-size="12" fill="#3C4043">AI, Word, Excel, PPT</text>
+  <text x="284" y="246" font-family="Arial, sans-serif" font-size="12" fill="#1A73E8" font-weight="700">Mail + Data Sync</text>
+
+  <path d="M468 200 H492" stroke="#5F6368" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="496" y="105" width="195" height="190" rx="18" fill="#FEF7E0" stroke="#FBBC04" stroke-width="2"/>
+  <circle cx="528" cy="140" r="18" fill="#FBBC04"/>
+  <text x="528" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#202124">3</text>
+  <text x="514" y="182" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#202124">Details + 15 MCQ</text>
+  <text x="514" y="206" font-family="Arial, sans-serif" font-size="12" fill="#3C4043">Name, Father, Aadhar</text>
+  <text x="514" y="226" font-family="Arial, sans-serif" font-size="12" fill="#3C4043">WhatsApp &amp; Email</text>
+  <text x="514" y="246" font-family="Arial, sans-serif" font-size="12" fill="#B06000" font-weight="700">Pass Mark: 9 / 15</text>
+
+  <path d="M698 200 H722" stroke="#5F6368" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="726" y="105" width="160" height="190" rx="18" fill="#E6F4EA" stroke="#1E8E3E" stroke-width="2"/>
+  <circle cx="758" cy="140" r="18" fill="#1E8E3E"/>
+  <text x="758" y="145" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+  <text x="742" y="182" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#202124">Certificate</text>
+  <text x="742" y="206" font-family="Arial, sans-serif" font-size="12" fill="#3C4043">Sent to WhatsApp</text>
+  <text x="742" y="226" font-family="Arial, sans-serif" font-size="12" fill="#3C4043">&amp; Email Instantly</text>
+  <text x="742" y="246" font-family="Arial, sans-serif" font-size="11" fill="#1E8E3E" font-weight="700">drishticomputer...</text>
+</svg>
