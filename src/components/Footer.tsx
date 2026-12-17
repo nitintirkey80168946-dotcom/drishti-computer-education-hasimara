@@ -99,6 +99,32 @@ export function Footer() {
                 {BRAND_INFO.city}
               </span>
             </p>
+            <div className="flex flex-wrap gap-2 pt-1 text-xs">
+              <a
+                href={BRAND_INFO.instructor.socials.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-[#DADCE0] bg-white px-3 py-1 font-medium text-[#202124] hover:text-[#1A73E8]"
+              >
+                Instagram
+              </a>
+              <a
+                href={BRAND_INFO.instructor.socials.facebook}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-[#DADCE0] bg-white px-3 py-1 font-medium text-[#202124] hover:text-[#1A73E8]"
+              >
+                Facebook
+              </a>
+              <a
+                href={BRAND_INFO.instructor.socials.youtube}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-[#DADCE0] bg-white px-3 py-1 font-medium text-[#202124] hover:text-[#1A73E8]"
+              >
+                YouTube
+              </a>
+            </div>
           </div>
         </div>
 

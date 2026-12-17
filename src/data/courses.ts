@@ -65,6 +65,11 @@ export const BRAND_INFO = {
       "UI & UX Developer",
     ],
     image: "/images/nitin-sir.jpg",
+    socials: {
+      instagram: "https://www.instagram.com/the_nitin_tirkey/?__pwa=1",
+      facebook: "https://www.facebook.com/TheNitinTirkey",
+      youtube: "https://www.youtube.com/@TheNitinTirkey",
+    },
   },
 };
 

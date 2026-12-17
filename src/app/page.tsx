@@ -301,13 +301,13 @@ export default function HomePage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 p-6 sm:p-10 lg:p-12">
               <div className="lg:col-span-5 flex justify-center">
                 <div className="relative w-full max-w-sm">
-                  <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#DADCE0] shadow-lg">
+                  <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-[#DADCE0] shadow-lg bg-[#111]">
                     <Image
                       src={BRAND_INFO.instructor.image}
                       alt="Nitin Tirkey - Nitin Sir"
                       fill
                       sizes="(max-width: 1024px) 100vw, 384px"
-                      className="object-cover"
+                      className="object-cover object-top"
                     />
                   </div>
                   <div className="mt-4 flex items-center justify-between rounded-2xl bg-[#F8F9FA] border border-[#DADCE0] px-4 py-3">
@@ -359,6 +359,50 @@ export default function HomePage() {
                         {skill}
                       </span>
                     ))}
+                  </div>
+                </div>
+
+                {/* Social Links */}
+                <div className="space-y-2.5 pt-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#5F6368]">
+                    Connect with Nitin Sir
+                  </p>
+                  <div className="flex flex-wrap gap-2.5">
+                    <a
+                      href={BRAND_INFO.instructor.socials.instagram}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#DADCE0] bg-white hover:bg-[#FEF7E0] hover:border-[#FBBC04] px-4 py-2 text-xs font-semibold text-[#202124] transition-colors"
+                    >
+                      <svg className="h-4 w-4 text-[#E1306C]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.65 1.55a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z" />
+                      </svg>
+                      Instagram
+                    </a>
+
+                    <a
+                      href={BRAND_INFO.instructor.socials.facebook}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#DADCE0] bg-white hover:bg-[#E8F0FE] hover:border-[#1A73E8] px-4 py-2 text-xs font-semibold text-[#202124] transition-colors"
+                    >
+                      <svg className="h-4 w-4 text-[#1877F2]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M13.5 22v-8h2.7l.4-3H13.5V9.1c0-.87.24-1.46 1.5-1.46h1.6V4.95c-.28-.04-1.23-.12-2.34-.12-2.32 0-3.9 1.42-3.9 4.02V11H7.7v3h2.66v8h3.14Z" />
+                      </svg>
+                      Facebook
+                    </a>
+
+                    <a
+                      href={BRAND_INFO.instructor.socials.youtube}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#DADCE0] bg-white hover:bg-[#FCE8E6] hover:border-[#EA4335] px-4 py-2 text-xs font-semibold text-[#202124] transition-colors"
+                    >
+                      <svg className="h-4 w-4 text-[#FF0000]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.2 28.6 28.6 0 0 0 2 12a28.6 28.6 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.6 28.6 0 0 0 22 12a28.6 28.6 0 0 0-.42-4.81ZM10 15.1V8.9l5.33 3.1L10 15.1Z" />
+                      </svg>
+                      YouTube (@TheNitinTirkey)
+                    </a>
                   </div>
                 </div>
               </div>

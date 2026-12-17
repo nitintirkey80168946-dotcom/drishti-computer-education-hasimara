@@ -300,7 +300,7 @@ export function AutoSlidingShowcase({
                     alt={current.title}
                     fill
                     sizes="(max-width: 1024px) 100vw, 55vw"
-                    className="object-cover"
+                    className="object-cover object-top"
                     unoptimized={current.image.endsWith(".svg")}
                   />
                 </motion.div>
