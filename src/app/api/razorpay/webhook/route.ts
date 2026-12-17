@@ -14,14 +14,24 @@ export async function POST(req: NextRequest) {
     const signature = req.headers.get("x-razorpay-signature");
     const webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET;
 
-    if (webhookSecret && signature) {
-      const expected = crypto
-        .createHmac("sha256", webhookSecret)
-        .update(rawBody)
-        .digest("hex");
-      if (expected !== signature) {
-        return NextResponse.json({ error: "Invalid webhook signature" }, { status: 401 });
-      }
+    if (!webhookSecret || !signature) {
+      return NextResponse.json(
+        { error: "Webhook signature verification is not configured or missing." },
+        { status: 401 }
+      );
+    }
+
+    const expected = crypto
+      .createHmac("sha256", webhookSecret)
+      .update(rawBody)
+      .digest("hex");
+    const expectedBuf = Buffer.from(expected, "utf8");
+    const signatureBuf = Buffer.from(signature, "utf8");
+    if (
+      expectedBuf.length !== signatureBuf.length ||
+      !crypto.timingSafeEqual(expectedBuf, signatureBuf)
+    ) {
+      return NextResponse.json({ error: "Invalid webhook signature" }, { status: 401 });
     }
 
     const payload = JSON.parse(rawBody) as {

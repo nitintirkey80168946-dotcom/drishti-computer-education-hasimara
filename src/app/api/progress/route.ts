@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCurrentSession } from "@/lib/auth";
+import {
+  getCurrentSession,
+  getStudentStateCookie,
+  signStudentStateToken,
+  STATE_COOKIE_NAME,
+  stateCookieOptions,
+} from "@/lib/auth";
 import { COURSES } from "@/data/courses";
 import {
   isUserEnrolled,
@@ -26,7 +32,25 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Course not found." }, { status: 404 });
     }
 
-    const enrolled = isUserEnrolled(session.email, course.id);
+    const cookieState = await getStudentStateCookie(session.email);
+    const enrolled =
+      isUserEnrolled(session.email, course.id) ||
+      cookieState.enrollments.some((e) => e.courseId === course.id);
+
+    const buildProgressResponse = (completedChapters: string[]) => {
+      const merged = Array.from(
+        new Set([...cookieState.completedChapters, ...completedChapters])
+      );
+      const token = signStudentStateToken({
+        email: session.email,
+        enrollments: cookieState.enrollments,
+        completedChapters: merged,
+        certificates: cookieState.certificates,
+      });
+      const res = NextResponse.json({ completedChapters: merged });
+      res.cookies.set(STATE_COOKIE_NAME, token, stateCookieOptions());
+      return res;
+    };
 
     if (body.completeAll) {
       if (!enrolled) {
@@ -40,7 +64,7 @@ export async function POST(req: NextRequest) {
         course.id,
         course.chapters.map((ch) => ch.id)
       );
-      return NextResponse.json({ completedChapters });
+      return buildProgressResponse(completedChapters);
     }
 
     const chapter = course.chapters.find((c) => c.id === body.chapterId);
@@ -60,7 +84,7 @@ export async function POST(req: NextRequest) {
       course.id,
       chapter.id
     );
-    return NextResponse.json({ completedChapters });
+    return buildProgressResponse(completedChapters);
   } catch {
     return NextResponse.json(
       { error: "Failed to update progress." },

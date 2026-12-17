@@ -1,9 +1,38 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
-import { getCurrentSession } from "@/lib/auth";
+import {
+  getCurrentSession,
+  getStudentStateCookie,
+  signStudentStateToken,
+  STATE_COOKIE_NAME,
+  stateCookieOptions,
+} from "@/lib/auth";
 import { BRAND_INFO, COURSES } from "@/data/courses";
-import { recordEnrollment } from "@/lib/store";
+import { EnrollmentRecord, recordEnrollment } from "@/lib/store";
 import { syncStudentToGoogleSheet } from "@/lib/google-sheets";
+
+const PAYMENT_REF_REGEX = /^(pay_[A-Za-z0-9]{10,24}|\d{12,22})$/;
+
+async function buildVerifiedResponse(
+  email: string,
+  enrollment: EnrollmentRecord,
+  sheetSync: Awaited<ReturnType<typeof syncStudentToGoogleSheet>>
+) {
+  const cookieState = await getStudentStateCookie(email);
+  const existing = cookieState.enrollments.filter(
+    (item) => item.courseId !== enrollment.courseId
+  );
+  const stateToken = signStudentStateToken({
+    email,
+    enrollments: [...existing, enrollment],
+    completedChapters: cookieState.completedChapters,
+    certificates: cookieState.certificates,
+  });
+
+  const res = NextResponse.json({ verified: true, enrollment, sheetSync });
+  res.cookies.set(STATE_COOKIE_NAME, stateToken, stateCookieOptions());
+  return res;
+}
 
 export async function POST(req: NextRequest) {
   const session = await getCurrentSession();
@@ -66,34 +95,66 @@ export async function POST(req: NextRequest) {
         paymentRef: enrollment.paymentId,
       });
 
-      return NextResponse.json({ verified: true, enrollment, sheetSync });
+      return buildVerifiedResponse(session.email, enrollment, sheetSync);
     }
 
-    // Razorpay Payment Link (https://rzp.io/rzp/is0HuZY) or Sandbox verification
+    // Razorpay Payment Link (https://rzp.io/rzp/is0HuZY) verification
     const rawPayId = (body.razorpay_payment_id || "").trim();
-    if (body.mode === "payment_link" && rawPayId.length < 4) {
+    if (!PAYMENT_REF_REGEX.test(rawPayId)) {
       return NextResponse.json(
         {
           error:
-            "Please enter your Razorpay Payment ID / Transaction Ref (e.g. pay_...) from your payment receipt.",
+            "Please enter a valid Razorpay Payment ID (e.g. pay_Q2x8AbCdEf1234) or 12-22 digit UPI/UTR reference from your receipt.",
         },
         { status: 400 }
       );
     }
 
-    const finalPayId =
-      rawPayId || `pay_rzp_${Date.now().toString(36)}`;
+    const keyId = process.env.RAZORPAY_KEY_ID;
+    if (keyId && keySecret && rawPayId.startsWith("pay_")) {
+      const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+      const rzpRes = await fetch(
+        `https://api.razorpay.com/v1/payments/${encodeURIComponent(rawPayId)}`,
+        {
+          headers: { Authorization: `Basic ${auth}` },
+          cache: "no-store",
+        }
+      );
+
+      if (!rzpRes.ok) {
+        return NextResponse.json(
+          { error: "Razorpay could not find this Payment ID. Please check your receipt." },
+          { status: 400 }
+        );
+      }
+
+      const paymentData = (await rzpRes.json()) as {
+        status?: string;
+        amount?: number;
+      };
+      if (
+        (paymentData.status !== "captured" && paymentData.status !== "authorized") ||
+        Number(paymentData.amount || 0) < course.priceInr * 100
+      ) {
+        return NextResponse.json(
+          {
+            error: `Payment ${rawPayId} is not captured for ₹${course.priceInr}. Current status: ${paymentData.status || "unknown"}.`,
+          },
+          { status: 400 }
+        );
+      }
+    }
+
     const finalOrderId =
       body.razorpay_order_id || `order_rzp_${Date.now().toString(36)}`;
-    const paymentMode = body.mode === "payment_link" ? "payment_link" : "sandbox";
 
     const enrollment = recordEnrollment({
       userEmail: session.email,
       courseId: course.id,
       amountInr: course.priceInr,
-      paymentId: finalPayId,
+      paymentId: rawPayId,
       orderId: finalOrderId,
-      paymentMode,
+      paymentMode: "payment_link",
     });
 
     const sheetSync = await syncStudentToGoogleSheet({
@@ -103,10 +164,10 @@ export async function POST(req: NextRequest) {
       googleEmail: session.email,
       courseTitle: course.title,
       paymentStatus: "Paid ₹499 (Razorpay Link)",
-      paymentRef: `${finalPayId} (${BRAND_INFO.razorpayPaymentLink})`,
+      paymentRef: `${rawPayId} (${BRAND_INFO.razorpayPaymentLink})`,
     });
 
-    return NextResponse.json({ verified: true, enrollment, sheetSync });
+    return buildVerifiedResponse(session.email, enrollment, sheetSync);
   } catch {
     return NextResponse.json(
       { error: "Payment verification failed." },

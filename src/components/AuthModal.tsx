@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Mail, Sparkles, User, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -27,6 +27,7 @@ export function AuthModal() {
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const nameRef = useRef("");
 
   const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
   const previewHandle = name.trim()
@@ -34,46 +35,69 @@ export function AuthModal() {
     : "@me";
 
   useEffect(() => {
+    nameRef.current = name;
+  }, [name]);
+
+  useEffect(() => {
     if (!authModalOpen || !googleClientId) return;
+
+    const renderGoogleButton = () => {
+      const container = document.getElementById("google-btn-slot");
+      if (!window.google || !container) return;
+      container.innerHTML = "";
+      window.google.accounts.id.initialize({
+        client_id: googleClientId,
+        callback: async (response) => {
+          setError(null);
+          setSubmitting(true);
+          try {
+            const res = await fetch("/api/auth/session", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                credential: response.credential,
+                name: nameRef.current.trim() || undefined,
+              }),
+            });
+            const data = (await res.json()) as { error?: string };
+            if (!res.ok) {
+              setError(data.error || "Google Sign-In failed.");
+              return;
+            }
+            await refreshSession();
+            closeAuthModal();
+            showToast("Signed in with Google (@me)!");
+          } catch {
+            setError("Network error during Google Sign-In.");
+          } finally {
+            setSubmitting(false);
+          }
+        },
+      });
+      window.google.accounts.id.renderButton(container, {
+        theme: "outline",
+        size: "large",
+        shape: "pill",
+        width: 340,
+      });
+    };
+
     const scriptId = "google-gsi-client";
-    if (!document.getElementById(scriptId)) {
+    const existingScript = document.getElementById(scriptId);
+    if (!existingScript) {
       const s = document.createElement("script");
       s.id = scriptId;
       s.src = "https://accounts.google.com/gsi/client";
       s.async = true;
       s.defer = true;
-      s.onload = () => {
-        const container = document.getElementById("google-btn-slot");
-        if (window.google && container) {
-          window.google.accounts.id.initialize({
-            client_id: googleClientId,
-            callback: async (response) => {
-              const res = await fetch("/api/auth/session", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  credential: response.credential,
-                  name: name.trim() || undefined,
-                }),
-              });
-              if (res.ok) {
-                await refreshSession();
-                closeAuthModal();
-                showToast("Signed in with Google (@me)!");
-              }
-            },
-          });
-          window.google.accounts.id.renderButton(container, {
-            theme: "outline",
-            size: "large",
-            shape: "pill",
-            width: 340,
-          });
-        }
-      };
+      s.onload = renderGoogleButton;
       document.body.appendChild(s);
+    } else {
+      // Wait one animation frame for modal DOM slot to mount
+      const id = requestAnimationFrame(renderGoogleButton);
+      return () => cancelAnimationFrame(id);
     }
-  }, [authModalOpen, googleClientId, name, refreshSession, closeAuthModal, showToast]);
+  }, [authModalOpen, googleClientId, refreshSession, closeAuthModal, showToast]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -143,7 +167,7 @@ export function AuthModal() {
 
               {googleClientId && (
                 <div className="space-y-3">
-                  <div id="google-btn-slot" className="flex justify-center" />
+                  <div id="google-btn-slot" className="flex justify-center min-h-[44px]" />
                   <div className="relative flex items-center py-1">
                     <div className="grow border-t border-[#E8EAED]" />
                     <span className="mx-3 text-[11px] font-medium text-[#5F6368]">

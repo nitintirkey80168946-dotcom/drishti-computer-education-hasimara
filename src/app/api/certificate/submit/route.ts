@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCurrentSession } from "@/lib/auth";
+import {
+  getCurrentSession,
+  getStudentStateCookie,
+  signStudentStateToken,
+  STATE_COOKIE_NAME,
+  stateCookieOptions,
+} from "@/lib/auth";
 import { BRAND_INFO, COURSES } from "@/data/courses";
 import { COURSE_MCQ_QUESTIONS, PASSING_SCORE } from "@/data/quiz";
 import {
@@ -40,14 +46,25 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Course not found." }, { status: 404 });
     }
 
-    if (!isUserEnrolled(session.email, course.id)) {
+    const cookieState = await getStudentStateCookie(session.email);
+    const enrolled =
+      isUserEnrolled(session.email, course.id) ||
+      cookieState.enrollments.some((e) => e.courseId === course.id);
+
+    if (!enrolled) {
       return NextResponse.json(
         { error: "Please unlock the course (₹499) before applying for certification." },
         { status: 403 }
       );
     }
 
-    const completed = getCompletedChapters(session.email, course.id);
+    const courseChapterIds = new Set(course.chapters.map((c) => c.id));
+    const completed = Array.from(
+      new Set([
+        ...getCompletedChapters(session.email, course.id),
+        ...cookieState.completedChapters.filter((id) => courseChapterIds.has(id)),
+      ])
+    );
     if (completed.length < course.chapters.length) {
       return NextResponse.json(
         {
@@ -298,7 +315,19 @@ export async function POST(req: NextRequest) {
       emailDispatch,
     });
 
-    return NextResponse.json({
+    const existingCerts = cookieState.certificates.filter(
+      (c) => c.certificateId !== certificate.certificateId
+    );
+    const stateToken = signStudentStateToken({
+      email: session.email,
+      enrollments: cookieState.enrollments,
+      completedChapters: Array.from(
+        new Set([...cookieState.completedChapters, ...completed])
+      ),
+      certificates: [...existingCerts, certificate],
+    });
+
+    const res = NextResponse.json({
       passed: true,
       score,
       totalQuestions,
@@ -306,6 +335,8 @@ export async function POST(req: NextRequest) {
       certificate,
       sheetSync: { studentSheetSync, qaSheetSync },
     });
+    res.cookies.set(STATE_COOKIE_NAME, stateToken, stateCookieOptions());
+    return res;
   } catch {
     return NextResponse.json(
       { error: "Failed to process certification submission." },

@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   getCurrentSession,
+  getStudentStateCookie,
   SESSION_COOKIE_NAME,
   signSessionToken,
+  STATE_COOKIE_NAME,
 } from "@/lib/auth";
 import {
   getCertificatesForUser,
@@ -12,15 +14,41 @@ import {
 } from "@/lib/store";
 import { syncStudentToGoogleSheet } from "@/lib/google-sheets";
 
+function mergeUniqueEnrollments(
+  a: ReturnType<typeof getEnrollmentsForUser>,
+  b: ReturnType<typeof getEnrollmentsForUser>
+) {
+  const map = new Map<string, (typeof a)[number]>();
+  for (const e of [...b, ...a]) {
+    map.set(e.courseId, e);
+  }
+  return Array.from(map.values());
+}
+
 export async function GET() {
   const session = await getCurrentSession();
   if (!session) {
-    return NextResponse.json({ user: null, enrollments: [], completedChapters: [], certificates: [] });
+    return NextResponse.json({
+      user: null,
+      enrollments: [],
+      completedChapters: [],
+      certificates: [],
+    });
   }
 
-  const enrollments = getEnrollmentsForUser(session.email);
-  const completedChapters = getCompletedChapters(session.email, "ai-for-office-work");
-  const certificates = getCertificatesForUser(session.email);
+  const cookieState = await getStudentStateCookie(session.email);
+  const enrollments = mergeUniqueEnrollments(
+    getEnrollmentsForUser(session.email),
+    cookieState.enrollments
+  );
+  const completedChapters = Array.from(
+    new Set([
+      ...cookieState.completedChapters,
+      ...getCompletedChapters(session.email, "ai-for-office-work"),
+    ])
+  );
+  const dbCerts = getCertificatesForUser(session.email);
+  const certificates = dbCerts.length > 0 ? dbCerts : cookieState.certificates;
 
   return NextResponse.json({
     user: {
@@ -110,7 +138,7 @@ export async function POST(req: NextRequest) {
       googleEmail: user.email,
       courseTitle: "AI for Office Work",
       paymentStatus: "Registered",
-      paymentRef: "Google @me Sign-In",
+      paymentRef: body.credential ? "Google OAuth @me" : "Google @me Sign-In",
     });
 
     const token = signSessionToken({
@@ -119,9 +147,19 @@ export async function POST(req: NextRequest) {
       avatar: user.avatar,
     });
 
-    const enrollments = getEnrollmentsForUser(user.email);
-    const completedChapters = getCompletedChapters(user.email, "ai-for-office-work");
-    const certificates = getCertificatesForUser(user.email);
+    const cookieState = await getStudentStateCookie(user.email);
+    const enrollments = mergeUniqueEnrollments(
+      getEnrollmentsForUser(user.email),
+      cookieState.enrollments
+    );
+    const completedChapters = Array.from(
+      new Set([
+        ...cookieState.completedChapters,
+        ...getCompletedChapters(user.email, "ai-for-office-work"),
+      ])
+    );
+    const dbCerts = getCertificatesForUser(user.email);
+    const certificates = dbCerts.length > 0 ? dbCerts : cookieState.certificates;
 
     const res = NextResponse.json({
       user: {
@@ -154,5 +192,6 @@ export async function POST(req: NextRequest) {
 export async function DELETE() {
   const res = NextResponse.json({ ok: true });
   res.cookies.delete(SESSION_COOKIE_NAME);
+  res.cookies.delete(STATE_COOKIE_NAME);
   return res;
 }

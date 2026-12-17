@@ -21,9 +21,10 @@ export function RazorpayModal() {
   const handleVerify = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    if (paymentIdInput.trim().length < 4) {
+    const trimmedRef = paymentIdInput.trim();
+    if (!/^(pay_[A-Za-z0-9]{10,24}|\d{12,22})$/.test(trimmedRef)) {
       setError(
-        "Please complete payment on Razorpay and enter your Payment ID / Transaction Ref (min 4 chars)."
+        "Enter a valid Razorpay Payment ID (e.g. pay_Q2x8AbCdEf1234) or 12-22 digit UPI/UTR reference from your receipt."
       );
       return;
     }
